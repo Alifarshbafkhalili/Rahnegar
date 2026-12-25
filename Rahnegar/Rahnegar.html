@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ره‌نگار | پرسشنامه تحلیل فرآیندها و زیرساخت — هوشمندسازی سازمان</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a4a; --navy-2:#1e3a5f; --gold:#c9a961; --gold-soft:#e8d9a8;
+    --ink:#1c2330; --muted:#5a6473; --line:#e1e5ec; --bg:#f7f8fa;
+    --card:#ffffff; --ok:#2e7d5b; --warn:#d68a1c; --bad:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Vazirmatn','Tahoma','IRANSans','Segoe UI',sans-serif;
+    line-height:1.85;font-size:15px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+
+  /* ===== Top Bar ===== */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 20px;margin-bottom:18px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 2px 8px rgba(15,42,74,.04);
+    flex-wrap:wrap;gap:12px;
+  }
+  .topbar .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;color:var(--navy);font-size:15px;
+  }
+  .topbar .brand .mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:var(--gold);display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:14px;letter-spacing:.5px;
+  }
+  .topbar .brand .name{line-height:1.2}
+  .topbar .brand .tag{font-size:11px;color:var(--muted);font-weight:400}
+
+  .topbar .langs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .topbar .langs .lbl{font-size:12px;color:var(--muted);margin-inline-end:6px}
+  .lang-btn{
+    font-family:inherit;font-size:12.5px;font-weight:600;
+    padding:6px 12px;border-radius:7px;cursor:pointer;
+    background:transparent;color:var(--muted);
+    border:1.5px solid var(--line);transition:all .15s;
+  }
+  .lang-btn:hover{border-color:var(--navy-2);color:var(--navy)}
+  .lang-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  .beta-badge{
+    position:absolute;inset-inline-end:18px;inset-block-start:14px;
+    background:rgba(201,169,97,.15);color:var(--gold);
+    font-size:11px;font-weight:700;letter-spacing:.5px;
+    padding:4px 10px;border-radius:16px;
+    border:1px solid rgba(201,169,97,.35);
+  }
+
+  /* Back button */
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:inherit;font-size:12.5px;font-weight:600;
+    padding:7px 14px;border-radius:8px;cursor:pointer;
+    background:#fbfcfd;color:var(--navy);
+    border:1.5px solid var(--line);transition:all .15s;
+  }
+  .back-btn:hover{border-color:var(--navy-2);background:#f0f5fa}
+  .back-btn .arrow{font-size:14px;line-height:1}
+
+  /* ===== Cover ===== */
+  .cover{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:18px;padding:48px 40px;
+    box-shadow:0 8px 28px rgba(15,42,74,.18);
+    margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .cover::before{content:"";position:absolute;inset-inline-start:-60px;inset-block-start:-60px;width:240px;height:240px;border-radius:50%;background:rgba(201,169,97,.15)}
+  .cover::after{content:"";position:absolute;inset-inline-end:-40px;inset-block-end:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .cover .eyebrow{
+    color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.5px;
+    display:inline-block;background:rgba(201,169,97,.12);
+    padding:6px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  .cover h1{font-size:30px;font-weight:800;line-height:1.4;margin-bottom:14px}
+  .cover p{font-size:16px;color:rgba(255,255,255,.85);max-width:680px;line-height:1.95}
+  .cover .meta{
+    margin-top:26px;display:flex;gap:24px;flex-wrap:wrap;
+    font-size:13px;color:rgba(255,255,255,.75);
+  }
+  .cover .meta span{display:flex;align-items:center;gap:8px}
+  .cover .meta .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .start-btn{
+    margin-top:28px;background:var(--gold);color:var(--navy);
+    border:none;padding:14px 38px;border-radius:10px;
+    font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
+    transition:transform .15s,box-shadow .15s;
+    box-shadow:0 6px 18px rgba(201,169,97,.35);
+  }
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,169,97,.5)}
+
+  .cover-footer{
+    margin-top:34px;padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.18);
+    font-size:12.5px;color:rgba(255,255,255,.7);
+    line-height:1.9;
+  }
+  .cover-footer b{color:var(--gold);font-weight:600}
+
+  /* ===== Wizard ===== */
+  .wizard{display:none;background:var(--card);border-radius:16px;padding:32px 36px;box-shadow:0 4px 14px rgba(15,42,74,.06)}
+  .wizard.active{display:block}
+  .progress{margin-bottom:28px}
+  .progress-bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 100%);transition:width .35s ease;border-radius:6px}
+  .progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+  .progress-meta .step-name{color:var(--navy);font-weight:600}
+
+  .step{display:none;animation:fade .35s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .step h2{font-size:21px;color:var(--navy);font-weight:700;padding-bottom:14px;margin-bottom:6px;border-bottom:2px solid var(--gold-soft);display:flex;align-items:center;gap:10px}
+  .step h2 .num{background:var(--navy);color:#fff;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .step .desc{color:var(--muted);font-size:14px;margin:10px 0 24px;line-height:1.95}
+
+  .q{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .q-label{font-weight:700;color:var(--ink);margin-bottom:12px;display:block;font-size:15.5px}
+  .q-label .req{color:var(--bad);margin-inline-start:4px}
+  .q-hint{color:var(--muted);font-size:13px;margin-top:-6px;margin-bottom:10px;display:block;line-height:1.85}
+  .q-scenario{
+    background:linear-gradient(135deg,#fbf7ec 0%,#f5efdf 100%);
+    border-right:4px solid var(--gold);
+    border-radius:10px;padding:14px 18px;margin-bottom:12px;
+    font-size:14px;line-height:1.95;color:var(--ink);
+  }
+  .q-scenario .lead{font-weight:700;color:var(--navy);display:block;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=date],input[type=tel],input[type=url],textarea,select{
+    width:100%;font-family:inherit;font-size:14.5px;padding:11px 14px;
+    border:1.5px solid var(--line);border-radius:9px;background:#fbfcfd;
+    color:var(--ink);transition:border-color .15s,box-shadow .15s;
+  }
+  textarea{min-height:88px;resize:vertical;line-height:1.85}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,42,74,.08)}
+  input[type=radio],input[type=checkbox]{accent-color:var(--navy);width:18px;height:18px;cursor:pointer}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opts.inline{flex-direction:row;flex-wrap:wrap;gap:16px}
+  .opt{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fbfcfd;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:all .15s}
+  .opt:hover{border-color:var(--navy-2);background:#fff}
+  .opt input{margin:0}
+  .opt label{cursor:pointer;flex:1;font-size:14.5px}
+  .opt.selected{border-color:var(--navy);background:#f0f5fa}
+
+  .scenario-card{
+    border:1.5px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden;background:#fff;
+    transition:border-color .2s;
+  }
+  .scenario-card:hover{border-color:var(--navy-2)}
+  .scenario-head{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:14px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;
+  }
+  .scenario-head .icon{
+    background:rgba(255,255,255,.15);width:28px;height:28px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .scenario-body{padding:18px 18px 6px}
+  .scenario-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.95;padding:10px 14px;background:#fbfcfd;border-radius:8px;border-right:3px solid var(--gold)}
+  .sub-q{margin-bottom:14px}
+  .sub-q .sub-lbl{font-size:13.5px;font-weight:600;color:var(--navy-2);margin-bottom:6px;display:block}
+  .sub-q textarea{min-height:60px;font-size:13.5px;padding:9px 12px}
+  .sub-q input[type=text]{font-size:13.5px;padding:9px 12px}
+
+  .add-proc{
+    border:2px dashed var(--gold);border-radius:14px;padding:18px;margin-top:18px;background:#fbf9f1;
+  }
+  .add-proc h4{color:var(--navy);font-size:14.5px;margin-bottom:10px;font-weight:700}
+  .add-proc .row{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:22px;border-top:1.5px solid var(--line);gap:10px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:14.5px;font-weight:600;padding:11px 26px;border-radius:9px;cursor:pointer;transition:all .15s;border:none}
+  .btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+  .btn-gold{background:var(--gold);color:var(--navy);font-weight:700}
+  .btn-gold:hover{background:#b8975a;transform:translateY(-1px)}
+
+  .err-msg{color:var(--bad);font-size:13px;margin-top:8px;background:#fdf3f2;padding:8px 12px;border-radius:8px;border:1px solid #f5d3cd;display:none}
+  .err-msg.show{display:block}
+
+  .report{display:none;background:#fff;padding:0}
+  .report.shown{display:block;animation:fade .4s ease}
+  .report-actions{position:sticky;inset-block-start:0;background:#fff;z-index:10;padding:14px 0;border-bottom:1.5px solid var(--line);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .report-actions h3{font-size:16px;color:var(--navy);font-weight:700}
+  .report-actions .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .rpt-section{margin-bottom:32px;padding:24px 28px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .rpt-section h2{color:var(--navy);font-size:19px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--gold-soft);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .rpt-section h2 .badge{background:var(--navy);color:#fff;font-size:12px;padding:3px 10px;border-radius:6px;font-weight:600}
+  .rpt-section h3{font-size:15.5px;color:var(--navy-2);margin:18px 0 10px;font-weight:600}
+
+  .snapshot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .snap-card{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .snap-card .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .snap-card .v{font-size:14.5px;color:var(--navy);font-weight:600}
+
+  .rpt-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  .rpt-table th{background:var(--navy);color:#fff;padding:9px 10px;text-align:right;font-weight:600;font-size:12.5px}
+  .rpt-table td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+  .rpt-table tr:nth-child(even) td{background:#fbfcfd}
+  .rpt-table td.proc{font-weight:600;color:var(--navy)}
+
+  .scenario-rpt{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;page-break-inside:avoid}
+  .scenario-rpt .sr-head{background:var(--navy);color:#fff;padding:10px 14px;font-weight:700;font-size:14px}
+  .scenario-rpt .sr-body{padding:12px 14px;background:#fbfcfd}
+  .scenario-rpt .sr-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .scenario-rpt .sr-row:last-child{border-bottom:none}
+  .scenario-rpt .sr-row .lbl{font-weight:600;color:var(--navy)}
+  .scenario-rpt .sr-row .val{color:var(--ink);white-space:pre-wrap;line-height:1.8}
+  .scenario-rpt .sr-row .val.empty{color:#999;font-style:italic}
+
+  .infra-block{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .infra-block h4{color:var(--navy);font-size:14px;font-weight:700;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .infra-block .items{font-size:13.5px;line-height:1.9}
+  .infra-block .items .item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);gap:10px}
+  .infra-block .items .item:last-child{border-bottom:none}
+  .infra-block .items .item .k{color:var(--muted)}
+  .infra-block .items .item .v{color:var(--ink);font-weight:600;text-align:end}
+
+  .future-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+  .future-card{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .future-card h4{color:var(--navy);font-size:13.5px;font-weight:700;margin-bottom:8px}
+  .future-card .body{font-size:13px;color:var(--ink);line-height:1.85;white-space:pre-wrap}
+
+  .callout{background:#fbf7ec;border-right:4px solid var(--gold);padding:14px 18px;border-radius:8px;margin:14px 0;font-size:13.5px;line-height:1.95}
+  .callout.note{background:#eef5fb;border-right-color:var(--navy)}
+  .callout .title{font-weight:700;color:var(--navy);margin-bottom:5px;display:block}
+
+  .feedback-block{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .feedback-block .a-text{font-size:13.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+
+  .insight-list{counter-reset:i;list-style:none;margin:8px 0}
+  .insight-list li{counter-increment:i;padding:11px 14px 11px 38px;background:#fbfcfd;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;position:relative;line-height:1.85}
+  .insight-list li::before{content:counter(i);position:absolute;inset-inline-end:14px;background:var(--navy);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+
+  .report-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:14px;padding:42px 36px;margin-bottom:24px;page-break-after:always;position:relative;overflow:hidden}
+  .report-cover::before{content:"";position:absolute;inset-inline-start:-60px;inset-block-start:-60px;width:220px;height:220px;border-radius:50%;background:rgba(201,169,97,.15)}
+  .report-cover .eyebrow{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.5px;margin-bottom:14px;display:inline-block;background:rgba(201,169,97,.12);padding:5px 14px;border-radius:20px}
+  .report-cover h1{font-size:26px;font-weight:800;margin-bottom:16px;line-height:1.5}
+  .report-cover .meta-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:24px;font-size:13.5px;color:rgba(255,255,255,.85);border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+  .report-cover .meta-row span b{color:var(--gold);margin-inline-end:8px;font-weight:600}
+
+  @media(max-width:640px){
+    .topbar{flex-direction:column;align-items:flex-start}
+    .snapshot-grid,.future-grid{grid-template-columns:1fr}
+    .add-proc .row{grid-template-columns:1fr}
+    .cover{padding:32px 22px}
+    .cover h1{font-size:24px}
+    .wizard{padding:22px 18px}
+  }
+
+  @media print{
+    body{background:#fff;font-size:11.5px;line-height:1.7}
+    .wrap{max-width:100%;padding:0}
+    .topbar,.cover,.wizard,.report-actions,.no-print{display:none !important}
+    .report{display:block !important;padding:0}
+    .rpt-section{border:none;padding:8px 0;margin-bottom:14px;page-break-inside:avoid}
+    .report-cover{border-radius:0;padding:24px 0;margin:0 0 18px 0}
+    @page{size:A4 portrait;margin:1.4cm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="mark">ر</div>
+      <div class="name">
+        <span data-i18n="brand_name">ره‌نگار</span>
+        <div class="tag" data-i18n="brand_tag">سنجش فرآیند و زیرساخت سازمان</div>
+      </div>
+    </div>
+    <div class="langs" id="langBar">
+      <span class="lbl" data-i18n="lang_label">زبان:</span>
+      <button class="lang-btn active" data-lang="fa">فارسی</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="ru">Русский</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+    </div>
+  </header>
+
+  <!-- ===== Cover ===== -->
+  <section class="cover" id="cover">
+    <span class="beta-badge">Beta</span>
+    <span class="eyebrow" data-i18n="cover_eyebrow">ره‌نگار | سنجش فرآیند و زیرساخت سازمان</span>
+
+    <h1 data-i18n="cover_title">تصویر روشنی از امروز،<br>نقشه‌ای دقیق برای فردا.</h1>
+
+    <p data-i18n="cover_desc">
+      این پرسشنامه با رویکرد سناریومحور طراحی شده است تا پیش از تدوین پروپوزال،
+      تصویر کاملی از فرآیندهای داخلی، چرخه‌ی فروش، وضعیت زیرساخت و خطوط قرمز سازمان شما به دست آید.
+      خروجی آن، سندی تحلیلی است که مبنای طراحی راهکار هوشمندسازی قرار می‌گیرد.
+    </p>
+
+    <div class="meta">
+      <span><i class="dot"></i> <span data-i18n="meta_sections">۸ بخش</span></span>
+      <span><i class="dot"></i> <span data-i18n="meta_time">۳۰–۴۰ دقیقه</span></span>
+      <span><i class="dot"></i> <span data-i18n="meta_report">گزارش تحلیلی قابل چاپ</span></span>
+      <span><i class="dot"></i> <span data-i18n="meta_local">ذخیره‌سازی محلی پاسخ‌ها</span></span>
+    </div>
+
+    <button class="start-btn" onclick="startWizard()" data-i18n="start_btn">آغاز پرسشنامه ←</button>
+
+    <div class="cover-footer">
+      <span data-i18n="cover_footer_1">کاری از شتابدهنده فرا بُعد گستران اطلس</span><br>
+      <span data-i18n="cover_footer_2">تمامی حقوق برای شرکت فرا بُعد گستران اطلس محفوظ می‌باشد.</span>
+    </div>
+  </section>
+
+  <!-- ===== Wizard ===== -->
+  <section class="wizard" id="wizard">
+    <div class="progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-meta">
+        <span class="step-name" id="stepName">—</span>
+        <span id="stepCounter">مرحله ۱ از ۸</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step active" data-step="1">
+      <h2><span class="num">۱</span> <span data-i18n="step1_title">معرفی شرکت</span></h2>
+      <p class="desc" data-i18n="step1_desc">ابتدا چند سؤال کلی درباره شرکت شما می‌پرسیم تا بتوانیم تحلیل را متناسب با مقیاس و صنعت شما تنظیم کنیم.</p>
+
+      <div class="q">
+        <label class="q-label"><span data-i18n="q1_name">نام شرکت</span> <span class="req">*</span></label>
+        <input type="text" name="c_name" placeholder="نام رسمی شرکت" required>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q1_industry">حوزه فعالیت اصلی شرکت</label>
+        <select name="c_industry">
+          <option value="">— <span data-i18n="select_placeholder">انتخاب کنید</span> —</option>
+          <option data-i18n="ind_1">تولیدی</option>
+          <option data-i18n="ind_2">بازرگانی / واردات و صادرات</option>
+          <option data-i18n="ind_3">خدماتی</option>
+          <option data-i18n="ind_4">فروشگاهی (آنلاین یا حضوری)</option>
+          <option data-i18n="ind_5">فناوری و نرم‌افزار</option>
+          <option data-i18n="ind_6">آموزشی</option>
+          <option data-i18n="ind_7">ساخت‌وساز / پیمانکاری</option>
+          <option data-i18n="ind_8">پزشکی / دارویی / سلامت</option>
+          <option data-i18n="ind_9">سایر</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q1_emp">تعداد کارکنان</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="c_emp" value="<10"><label data-i18n="emp_1">کمتر از ۱۰ نفر</label></div>
+          <div class="opt"><input type="radio" name="c_emp" value="10-50"><label data-i18n="emp_2">۱۰ تا ۵۰ نفر</label></div>
+          <div class="opt"><input type="radio" name="c_emp" value="50-200"><label data-i18n="emp_3">۵۰ تا 200 نفر</label></div>
+          <div class="opt"><input type="radio" name="c_emp" value="200-500"><label data-i18n="emp_4">۲۰۰ تا ۵۰۰ نفر</label></div>
+          <div class="opt"><input type="radio" name="c_emp" value=">500"><label data-i18n="emp_5">بیشتر از ۵۰۰ نفر</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q1_dept">تعداد واحدهای سازمانی (دپارتمان‌ها)</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="c_dept" value="1-3"><label data-i18n="dept_1">۱ تا ۳ واحد</label></div>
+          <div class="opt"><input type="radio" name="c_dept" value="4-6"><label data-i18n="dept_2">۴ تا ۶ واحد</label></div>
+          <div class="opt"><input type="radio" name="c_dept" value="7-10"><label data-i18n="dept_3">۷ تا ۱۰ واحد</label></div>
+          <div class="opt"><input type="radio" name="c_dept" value=">10"><label data-i18n="dept_4">بیشتر از ۱۰ واحد</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q1_geo">توزیع جغرافیایی فعالیت</label>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="c_geo" value="single"><label data-i18n="geo_1">یک دفتر / یک محل</label></div>
+          <div class="opt"><input type="radio" name="c_geo" value="city"><label data-i18n="geo_2">چند شعبه در یک شهر</label></div>
+          <div class="opt"><input type="radio" name="c_geo" value="multi_city"><label data-i18n="geo_3">چند شهر / چند استان</label></div>
+          <div class="opt"><input type="radio" name="c_geo" value="national"><label data-i18n="geo_4">توزیع سراسری + کارکنان دورکار</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span data-i18n="q1_resp">نام و نقش پاسخگوی این پرسشنامه</span> <span class="req">*</span></label>
+        <span class="q-hint" data-i18n="q1_resp_hint">مثال: علی رضایی — مدیر عملیات / مریم حسینی — کارشناس فناوری اطلاعات</span>
+        <input type="text" name="c_respondent" placeholder="نام و نقش سازمانی شما" required>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q1_contact">شماره تماس یا ایمیل (اختیاری)</label>
+        <input type="text" name="c_contact" placeholder="اختیاری">
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-step="2">
+      <h2><span class="num">۲</span> <span data-i18n="step2_title">وضعیت زیرساخت فعلی</span></h2>
+      <p class="desc" data-i18n="step2_desc">پاسخ‌های این بخش به ما می‌گوید روی چه پایه‌ای باید راهکار را طراحی کنیم.</p>
+
+      <div class="q-scenario">
+        <span class="lead" data-i18n="step2_scenario_lead">🧭 سناریو</span>
+        <span data-i18n="step2_scenario">فرض کنید فردا یک نرم‌افزار جدید می‌خواهد به شبکه شرکت شما متصل شود. آیا کسی در شرکت هست که بتواند ظرف یک ساعت مشخص کند این نرم‌افزار به کدام سرور، کدام دیتابیس و کدام کاربران دسترسی دارد؟</span>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_hw">نوع زیرساخت سخت‌افزاری فعلی</label>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="i_hw" value="phys_on_prem"><label data-i18n="hw_1">سرور فیزیکی داخل شرکت</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="vm_on_prem"><label data-i18n="hw_2">سرور مجازی داخل شرکت</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="private_cloud"><label data-i18n="hw_3">کلود خصوصی</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="public_cloud"><label data-i18n="hw_4">کلود عمومی</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="hybrid"><label data-i18n="hw_5">ترکیبی (بخشی داخلی، بخشی کلود)</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="none"><label data-i18n="hw_6">سرور اختصاصی نداریم</label></div>
+          <div class="opt"><input type="radio" name="i_hw" value="unknown"><label data-i18n="hw_7">نمی‌دانم</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_osdb">سیستم‌عامل و دیتابیس اصلی</label>
+        <span class="q-hint" data-i18n="q2_osdb_hint">مثال: Windows Server + SQL Server / Linux + MySQL</span>
+        <input type="text" name="i_osdb" placeholder="مثال: Windows Server 2019 و SQL Server">
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_net">شبکه داخلی</label>
+        <div class="opts inline">
+          <div class="opt"><input type="checkbox" name="i_net" value="intranet"><label data-i18n="net_1">اینترانت داخلی</label></div>
+          <div class="opt"><input type="checkbox" name="i_net" value="ad"><label data-i18n="net_2">دامین / Active Directory</label></div>
+          <div class="opt"><input type="checkbox" name="i_net" value="vpn"><label data-i18n="net_3">VPN داخلی</label></div>
+          <div class="opt"><input type="checkbox" name="i_net" value="wifi_guest"><label data-i18n="net_4">وای‌فای جدا برای مهمان و کارکنان</label></div>
+          <div class="opt"><input type="checkbox" name="i_net" value="none"><label data-i18n="net_5">هیچ‌کدام</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_soft">نرم‌افزارهای فعلی که در سازمان استفاده می‌شوند</label>
+        <textarea name="i_soft_list" placeholder="مثال:&#10;۱. سپیدار — حسابداری&#10;۲. هلو — مالی و حقوق&#10;۳. Excel — گزارش‌های فروش"></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_master">کدام نرم‌افزار فعلی «مرجع داده» حساب می‌شود؟</label>
+        <span class="q-hint" data-i18n="q2_master_hint">اگر دو سیستم داده‌های متناقض داشتند، کدام را قبول می‌کنید؟</span>
+        <textarea name="i_master" placeholder="مثال: دیتای مشتری مرجع در سپیدار است / نمی‌دانم"></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_integ">آیا روشی برای تبادل داده بین نرم‌افزارها وجود دارد؟</label>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="i_integ" value="api"><label data-i18n="integ_1">بله، API یا سرویس تبادل داده داریم</label></div>
+          <div class="opt"><input type="radio" name="i_integ" value="file"><label data-i18n="integ_2">فقط از طریق فایل خروجی (Excel/CSV) و ورودی دستی</label></div>
+          <div class="opt"><input type="radio" name="i_integ" value="manual"><label data-i18n="integ_3">فقط کپی دستی بین نرم‌افزارها</label></div>
+          <div class="opt"><input type="radio" name="i_integ" value="none"><label data-i18n="integ_4">هیچ روشی نداریم</label></div>
+          <div class="opt"><input type="radio" name="i_integ" value="unknown"><label data-i18n="integ_5">نمی‌دانم</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_bak">پشتیبان‌گیری (Backup)</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="i_bak" value="daily_auto"><label data-i18n="bak_1">روزانه و خودکار</label></div>
+          <div class="opt"><input type="radio" name="i_bak" value="weekly_manual"><label data-i18n="bak_2">هفتگی و دستی</label></div>
+          <div class="opt"><input type="radio" name="i_bak" value="irregular"><label data-i18n="bak_3">نامنظم</label></div>
+          <div class="opt"><input type="radio" name="i_bak" value="none"><label data-i18n="bak_4">اصلاً پشتیبان نمی‌گیریم</label></div>
+          <div class="opt"><input type="radio" name="i_bak" value="unknown"><label data-i18n="bak_5">نمی‌دانم</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_loss">آیا در ۱۲ ماه اخیر داده‌ای از دست رفته یا سروری از کار افتاده؟</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="i_loss" value="yes"><label data-i18n="loss_1">بله</label></div>
+          <div class="opt"><input type="radio" name="i_loss" value="no"><label data-i18n="loss_2">خیر</label></div>
+          <div class="opt"><input type="radio" name="i_loss" value="unknown"><label data-i18n="loss_3">نمی‌دانم</label></div>
+        </div>
+        <input type="text" name="i_loss_desc" placeholder="اگر بله، کوتاه توضیح دهید (اختیاری)" style="margin-top:8px">
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_it">تیم IT داخلی دارید؟</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="i_it_team" value="full"><label data-i18n="it_1">تیم IT کامل</label></div>
+          <div class="opt"><input type="radio" name="i_it_team" value="one"><label data-i18n="it_2">یک نفر پشتیبان IT</label></div>
+          <div class="opt"><input type="radio" name="i_it_team" value="outsourced"><label data-i18n="it_3">پشتیبانی خارجی</label></div>
+          <div class="opt"><input type="radio" name="i_it_team" value="none"><label data-i18n="it_4">اصلاً نداریم</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q2_pref">اگر نرم‌افزار جدید به شما پیشنهاد دهیم، آن را کجا می‌خواهید اجرا شود؟</label>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="i_pref" value="on_prem"><label data-i18n="pref_1">روی سرور داخلی خودمان</label></div>
+          <div class="opt"><input type="radio" name="i_pref" value="private_cloud"><label data-i18n="pref_2">روی کلود خصوصی ایرانی</label></div>
+          <div class="opt"><input type="radio" name="i_pref" value="public_cloud"><label data-i18n="pref_3">روی کلود عمومی</label></div>
+          <div class="opt"><input type="radio" name="i_pref" value="saas"><label data-i18n="pref_4">SaaS</label></div>
+          <div class="opt"><input type="radio" name="i_pref" value="any"><label data-i18n="pref_5">فرقی نمی‌کند</label></div>
+          <div class="opt"><input type="radio" name="i_pref" value="unknown"><label data-i18n="pref_6">نمی‌دانم</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-step="3">
+      <h2><span class="num">۳</span> <span data-i18n="step3_title">مسیر حل مسئله — امور داخلی</span></h2>
+      <p class="desc" data-i18n="step3_desc">برای هر فرآیند، توصیف کنید اگر آن فرآیند ایده‌آل اجرا می‌شد، چه می‌شد.</p>
+      <div class="q-scenario">
+        <span class="lead" data-i18n="step3_scenario_lead">چطور پاسخ دهید؟</span>
+        <span data-i18n="step3_scenario">به هر سؤال طوری پاسخ دهید که انگار در حال توصیف یک «سناریوی آینده» هستید، نه «وضعیت فعلی».</span>
+      </div>
+      <div id="internalScenarios"></div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" data-step="4">
+      <h2><span class="num">۴</span> <span data-i18n="step4_title">مسیر حل مسئله — فروش و بازاریابی</span></h2>
+      <p class="desc" data-i18n="step4_desc">همانند بخش قبل، برای هر فرآیند فروش، مسیر حل را از زبان خودتان بنویسید.</p>
+      <div id="salesScenarios"></div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step" data-step="5">
+      <h2><span class="num">۵</span> <span data-i18n="step5_title">فرآیندهای اضافی سازمان شما</span></h2>
+      <p class="desc" data-i18n="step5_desc">اگر فرآیندی حیاتی دارید که در بخش‌های قبل نبود، اینجا اضافه‌اش کنید (تا ۳ مورد).</p>
+      <div id="customScenarios"></div>
+      <button type="button" class="btn btn-ghost" onclick="addCustomProcess()" style="margin-top:10px" data-i18n="add_proc_btn">＋ افزودن فرآیند جدید</button>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step" data-step="6">
+      <h2><span class="num">۶</span> <span data-i18n="step6_title">نگاه به آینده و خطوط قرمز</span></h2>
+      <p class="desc" data-i18n="step6_desc">چه چیزی در طراحی نباید فدا شود و چه چیزی باید هدف باشد.</p>
+
+      <div class="q-scenario">
+        <span class="lead" data-i18n="step6_scenario1_lead">🧭 سناریو ۱ — چشم‌انداز ۱۲ ماه</span>
+        <span data-i18n="step6_scenario1">فرض کنید یک سال از اجرای نرم‌افزار گذشته. یک روز عادی کاری را توصیف کنید.</span>
+      </div>
+      <div class="q">
+        <textarea name="f_vision" placeholder="..." style="min-height:140px"></textarea>
+      </div>
+
+      <div class="q-scenario">
+        <span class="lead" data-i18n="step6_scenario2_lead">🧭 سناریو ۲ — خطوط قرمز</span>
+        <span data-i18n="step6_scenario2">چه چیزی در فرآیند فعلی نباید تغییر کند؟</span>
+      </div>
+      <div class="q">
+        <textarea name="f_redline" placeholder="..." style="min-height:100px"></textarea>
+      </div>
+
+      <div class="q-scenario">
+        <span class="lead" data-i18n="step6_scenario3_lead">🧭 سناریو ۳ — پیش‌بینی شکست</span>
+        <span data-i18n="step6_scenario3">دو هفته بعد از راه‌اندازی، اولین شکست بزرگ رخ داد. چرا؟</span>
+      </div>
+      <div class="q">
+        <textarea name="f_fail" placeholder="..." style="min-height:100px"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step" data-step="7">
+      <h2><span class="num">۷</span> <span data-i18n="step7_title">محدودیت‌ها و انتظارات</span></h2>
+      <p class="desc" data-i18n="step7_desc">در چه چارچوب زمانی و بودجه‌ای می‌خواهیم آن را اجرا کنیم.</p>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_timeline">توقع زمانی برای تحویل اولین نسخه کارآمد</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="t_timeline" value="1m"><label data-i18n="tl_1">حدود ۱ ماه</label></div>
+          <div class="opt"><input type="radio" name="t_timeline" value="3m"><label data-i18n="tl_2">حدود ۳ ماه</label></div>
+          <div class="opt"><input type="radio" name="t_timeline" value="6m"><label data-i18n="tl_3">حدود ۶ ماه</label></div>
+          <div class="opt"><input type="radio" name="t_timeline" value="1y"><label data-i18n="tl_4">حدود ۱ سال</label></div>
+          <div class="opt"><input type="radio" name="t_timeline" value="flex"><label data-i18n="tl_5">انعطاف‌پذیر</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_scale">مقیاس کاربران هم‌زمان</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="t_scale" value="1-10"><label data-i18n="sc_1">۱ تا ۱۰</label></div>
+          <div class="opt"><input type="radio" name="t_scale" value="10-50"><label data-i18n="sc_2">۱۰ تا ۵۰</label></div>
+          <div class="opt"><input type="radio" name="t_scale" value="50-200"><label data-i18n="sc_3">۵۰ تا ۲۰۰</label></div>
+          <div class="opt"><input type="radio" name="t_scale" value=">200"><label data-i18n="sc_4">بیشتر از ۲۰۰</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_app">نیاز به اپلیکیشن موبایل جداگانه؟</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="t_app" value="no"><label data-i18n="app_1">خیر، وب کافی است</label></div>
+          <div class="opt"><input type="radio" name="t_app" value="android"><label data-i18n="app_2">بله، اپ اندروید</label></div>
+          <div class="opt"><input type="radio" name="t_app" value="both"><label data-i18n="app_3">بله، اندروید و iOS</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_sec">سطح حساسیت داده‌های شرکت</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="t_sec" value="low"><label data-i18n="sec_1">پایین</label></div>
+          <div class="opt"><input type="radio" name="t_sec" value="med"><label data-i18n="sec_2">متوسط</label></div>
+          <div class="opt"><input type="radio" name="t_sec" value="high"><label data-i18n="sec_3">بالا</label></div>
+          <div class="opt"><input type="radio" name="t_sec" value="very_high"><label data-i18n="sec_4">بسیار بالا</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_constraints">محدودیت‌های خاص</label>
+        <textarea name="t_constraints" placeholder="..."></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_expect">بزرگ‌ترین انتظار از اتوماسیون</label>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="t_expect" value="time"><label data-i18n="exp_1">صرفه‌جویی زمان کارکنان</label></div>
+          <div class="opt"><input type="radio" name="t_expect" value="errors"><label data-i18n="exp_2">کاهش خطای انسانی</label></div>
+          <div class="opt"><input type="radio" name="t_expect" value="clarity"><label data-i18n="exp_3">شفافیت و دسترسی یکپارچه</label></div>
+          <div class="opt"><input type="radio" name="t_expect" value="cost"><label data-i18n="exp_4">کاهش هزینه عملیاتی</label></div>
+          <div class="opt"><input type="radio" name="t_expect" value="cx"><label data-i18n="exp_5">بهبود تجربه مشتری</label></div>
+          <div class="opt"><input type="radio" name="t_expect" value="decision"><label data-i18n="exp_6">تصمیم‌گیری مدیریتی بهتر</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q7_top3">اگر بودجه فقط اجازه ۳ ماژول را بدهد، کدام ۳ مورد را انتخاب می‌کنید؟</label>
+        <textarea name="t_top3" placeholder="۱.&#10;۲.&#10;۳."></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 8 -->
+    <div class="step" data-step="8">
+      <h2><span class="num">۸</span> <span data-i18n="step8_title">جمع‌بندی و توضیحات نهایی</span></h2>
+      <p class="desc" data-i18n="step8_desc">هر توضیحی که فکر می‌کنید باید بدانیم را بنویسید.</p>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q8_ai">نگرانی‌های خاص درباره استفاده از هوش مصنوعی</label>
+        <textarea name="n_ai"></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q8_extra">توضیحات تکمیلی</label>
+        <textarea name="n_extra" placeholder="..."></textarea>
+      </div>
+
+      <div class="q">
+        <label class="q-label" data-i18n="q8_meet">نشست بازبینی حضوری/آنلاین</label>
+        <div class="opts inline">
+          <div class="opt"><input type="radio" name="n_meet" value="in_person"><label data-i18n="meet_1">بله، حضوری بهتر است</label></div>
+          <div class="opt"><input type="radio" name="n_meet" value="online"><label data-i18n="meet_2">بله، آنلاین کافی است</label></div>
+          <div class="opt"><input type="radio" name="n_meet" value="no"><label data-i18n="meet_3">خیر، همین پرسشنامه کافی است</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="prevBtn" onclick="prevStep()">→ <span data-i18n="nav_prev">مرحله قبل</span></button>
+      <span id="navInfo" style="color:var(--muted);font-size:13px"></span>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextStep()"><span data-i18n="nav_next">مرحله بعد</span> ←</button>
+    </div>
+    <div class="err-msg" id="errMsg"></div>
+  </section>
+
+  <!-- ===== Report ===== -->
+  <section class="report" id="report">
+    <div class="report-actions no-print">
+      <h3 data-i18n="report_ready">گزارش تحلیلی آماده است</h3>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="backToWizard()" data-i18n="report_edit">ویرایش پاسخ‌ها</button>
+        <button class="btn btn-ghost" onclick="goToCover()" data-i18n="report_cover">بازگشت به صفحهٔ اول</button>
+        <button class="btn btn-gold" onclick="window.print()" data-i18n="report_print">🖨 چاپ / ذخیره PDF</button>
+      </div>
+    </div>
+    <div id="reportBody"></div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   TRANSLATIONS — 5 languages
+   ============================================================ */
+const TRANSLATIONS = {
+  fa: {
+    brand_name:"ره‌نگار", brand_tag:"سنجش فرآیند و زیرساخت سازمان", lang_label:"زبان:",
+    cover_eyebrow:"ره‌نگار | سنجش فرآیند و زیرساخت سازمان",
+    cover_title:"تصویر روشنی از امروز،<br>نقشه‌ای دقیق برای فردا.",
+    cover_desc:"این پرسشنامه با رویکرد سناریومحور طراحی شده است تا پیش از تدوین پروپوزال، تصویر کاملی از فرآیندهای داخلی، چرخه‌ی فروش، وضعیت زیرساخت و خطوط قرمز سازمان شما به دست آید. خروجی آن، سندی تحلیلی است که مبنای طراحی راهکار هوشمندسازی قرار می‌گیرد.",
+    meta_sections:"۸ بخش", meta_time:"۳۰–۴۰ دقیقه", meta_report:"گزارش تحلیلی قابل چاپ", meta_local:"ذخیره‌سازی محلی پاسخ‌ها",
+    start_btn:"آغاز پرسشنامه ←",
+    cover_footer_1:"کاری از شتابدهنده فرا بُعد گستران اطلس",
+    cover_footer_2:"تمامی حقوق برای شرکت فرا بُعد گستران اطلس محفوظ می‌باشد.",
+    step1_title:"معرفی شرکت", step1_desc:"ابتدا چند سؤال کلی درباره شرکت شما می‌پرسیم تا بتوانیم تحلیل را متناسب با مقیاس و صنعت شما تنظیم کنیم.",
+    q1_name:"نام شرکت", q1_industry:"حوزه فعالیت اصلی شرکت", q1_emp:"تعداد کارکنان", q1_dept:"تعداد واحدهای سازمانی (دپارتمان‌ها)", q1_geo:"توزیع جغرافیایی فعالیت", q1_resp:"نام و نقش پاسخگوی این پرسشنامه", q1_resp_hint:"مثال: علی رضایی — مدیر عملیات / مریم حسینی — کارشناس فناوری اطلاعات", q1_contact:"شماره تماس یا ایمیل (اختیاری)",
+    select_placeholder:"انتخاب کنید", ind_1:"تولیدی", ind_2:"بازرگانی / واردات و صادرات", ind_3:"خدماتی", ind_4:"فروشگاهی (آنلاین یا حضوری)", ind_5:"فناوری و نرم‌افزار", ind_6:"آموزشی", ind_7:"ساخت‌وساز / پیمانکاری", ind_8:"پزشکی / دارویی / سلامت", ind_9:"سایر",
+    emp_1:"کمتر از ۱۰ نفر", emp_2:"۱۰ تا ۵۰ نفر", emp_3:"۵۰ تا ۲۰۰ نفر", emp_4:"۲۰۰ تا ۵۰۰ نفر", emp_5:"بیشتر از ۵۰۰ نفر",
+    dept_1:"۱ تا ۳ واحد", dept_2:"۴ تا ۶ واحد", dept_3:"۷ تا ۱۰ واحد", dept_4:"بیشتر از ۱۰ واحد",
+    geo_1:"یک دفتر / یک محل", geo_2:"چند شعبه در یک شهر", geo_3:"چند شهر / چند استان", geo_4:"توزیع سراسری + کارکنان دورکار",
+    step2_title:"وضعیت زیرساخت فعلی", step2_desc:"پاسخ‌های این بخش به ما می‌گوید روی چه پایه‌ای باید راهکار را طراحی کنیم.",
+    step2_scenario_lead:"🧭 سناریو", step2_scenario:"فرض کنید فردا یک نرم‌افزار جدید می‌خواهد به شبکه شرکت شما متصل شود. آیا کسی در شرکت هست که بتواند ظرف یک ساعت مشخص کند این نرم‌افزار به کدام سرور، کدام دیتابیس و کدام کاربران دسترسی دارد؟",
+    q2_hw:"نوع زیرساخت سخت‌افزاری فعلی", hw_1:"سرور فیزیکی داخل شرکت", hw_2:"سرور مجازی داخل شرکت", hw_3:"کلود خصوصی", hw_4:"کلود عمومی", hw_5:"ترکیبی (بخشی داخلی، بخشی کلود)", hw_6:"سرور اختصاصی نداریم", hw_7:"نمی‌دانم",
+    q2_osdb:"سیستم‌عامل و دیتابیس اصلی", q2_osdb_hint:"مثال: Windows Server + SQL Server / Linux + MySQL",
+    q2_net:"شبکه داخلی", net_1:"اینترانت داخلی", net_2:"دامین / Active Directory", net_3:"VPN داخلی", net_4:"وای‌فای جدا برای مهمان و کارکنان", net_5:"هیچ‌کدام",
+    q2_soft:"نرم‌افزارهای فعلی که در سازمان استفاده می‌شوند",
+    q2_master:"کدام نرم‌افزار فعلی «مرجع داده» حساب می‌شود؟", q2_master_hint:"اگر دو سیستم داده‌های متناقض داشتند، کدام را قبول می‌کنید؟",
+    q2_integ:"آیا روشی برای تبادل داده بین نرم‌افزارها وجود دارد؟", integ_1:"بله، API یا سرویس تبادل داده داریم", integ_2:"فقط از طریق فایل خروجی (Excel/CSV) و ورودی دستی", integ_3:"فقط کپی دستی بین نرم‌افزارها", integ_4:"هیچ روشی نداریم", integ_5:"نمی‌دانم",
+    q2_bak:"پشتیبان‌گیری (Backup)", bak_1:"روزانه و خودکار", bak_2:"هفتگی و دستی", bak_3:"نامنظم", bak_4:"اصلاً پشتیبان نمی‌گیریم", bak_5:"نمی‌دانم",
+    q2_loss:"آیا در ۱۲ ماه اخیر داده‌ای از دست رفته یا سروری از کار افتاده؟", loss_1:"بله", loss_2:"خیر", loss_3:"نمی‌دانم",
+    q2_it:"تیم IT داخلی دارید؟", it_1:"تیم IT کامل", it_2:"یک نفر پشتیبان IT", it_3:"پشتیبانی خارجی", it_4:"اصلاً نداریم",
+    q2_pref:"اگر نرم‌افزار جدید به شما پیشنهاد دهیم، آن را کجا می‌خواهید اجرا شود؟", pref_1:"روی سرور داخلی خودمان", pref_2:"روی کلود خصوصی ایرانی", pref_3:"روی کلود عمومی", pref_4:"SaaS", pref_5:"فرقی نمی‌کند", pref_6:"نمی‌دانم",
+    step3_title:"مسیر حل مسئله — امور داخلی", step3_desc:"برای هر فرآیند، توصیف کنید اگر آن فرآیند ایده‌آل اجرا می‌شد، چه می‌شد.",
+    step3_scenario_lead:"چطور پاسخ دهید؟", step3_scenario:"به هر سؤال طوری پاسخ دهید که انگار در حال توصیف یک «سناریوی آینده» هستید، نه «وضعیت فعلی».",
+    step4_title:"مسیر حل مسئله — فروش و بازاریابی", step4_desc:"همانند بخش قبل، برای هر فرآیند فروش، مسیر حل را از زبان خودتان بنویسید.",
+    step5_title:"فرآیندهای اضافی سازمان شما", step5_desc:"اگر فرآیندی حیاتی دارید که در بخش‌های قبل نبود، اینجا اضافه‌اش کنید (تا ۳ مورد).",
+    add_proc_btn:"＋ افزودن فرآیند جدید",
+    step6_title:"نگاه به آینده و خطوط قرمز", step6_desc:"چه چیزی در طراحی نباید فدا شود و چه چیزی باید هدف باشد.",
+    step6_scenario1_lead:"🧭 سناریو ۱ — چشم‌انداز ۱۲ ماه", step6_scenario1:"فرض کنید یک سال از اجرای نرم‌افزار گذشته. یک روز عادی کاری را توصیف کنید.",
+    step6_scenario2_lead:"🧭 سناریو ۲ — خطوط قرمز", step6_scenario2:"چه چیزی در فرآیند فعلی نباید تغییر کند؟",
+    step6_scenario3_lead:"🧭 سناریو ۳ — پیش‌بینی شکست", step6_scenario3:"دو هفته بعد از راه‌اندازی، اولین شکست بزرگ رخ داد. چرا؟",
+    step7_title:"محدودیت‌ها و انتظارات", step7_desc:"در چه چارچوب زمانی و بودجه‌ای می‌خواهیم آن را اجرا کنیم.",
+    q7_timeline:"توقع زمانی برای تحویل اولین نسخه کارآمد", tl_1:"حدود ۱ ماه", tl_2:"حدود ۳ ماه", tl_3:"حدود ۶ ماه", tl_4:"حدود ۱ سال", tl_5:"انعطاف‌پذیر",
+    q7_scale:"مقیاس کاربران هم‌زمان", sc_1:"۱ تا ۱۰", sc_2:"۱۰ تا ۵۰", sc_3:"۵۰ تا ۲۰۰", sc_4:"بیشتر از ۲۰۰",
+    q7_app:"نیاز به اپلیکیشن موبایل جداگانه؟", app_1:"خیر، وب کافی است", app_2:"بله، اپ اندروید", app_3:"بله، اندروید و iOS",
+    q7_sec:"سطح حساسیت داده‌های شرکت", sec_1:"پایین", sec_2:"متوسط", sec_3:"بالا", sec_4:"بسیار بالا",
+    q7_constraints:"محدودیت‌های خاص",
+    q7_expect:"بزرگ‌ترین انتظار از اتوماسیون", exp_1:"صرفه‌جویی زمان کارکنان", exp_2:"کاهش خطای انسانی", exp_3:"شفافیت و دسترسی یکپارچه", exp_4:"کاهش هزینه عملیاتی", exp_5:"بهبود تجربه مشتری", exp_6:"تصمیم‌گیری مدیریتی بهتر",
+    q7_top3:"اگر بودجه فقط اجازه ۳ ماژول را بدهد، کدام ۳ مورد را انتخاب می‌کنید؟",
+    step8_title:"جمع‌بندی و توضیحات نهایی", step8_desc:"هر توضیحی که فکر می‌کنید باید بدانیم را بنویسید.",
+    q8_ai:"نگرانی‌های خاص درباره استفاده از هوش مصنوعی", q8_extra:"توضیحات تکمیلی",
+    q8_meet:"نشست بازبینی حضوری/آنلاین", meet_1:"بله، حضوری بهتر است", meet_2:"بله، آنلاین کافی است", meet_3:"خیر، همین پرسشنامه کافی است",
+    nav_prev:"مرحله قبل", nav_next:"مرحله بعد",
+    report_ready:"گزارش تحلیلی آماده است", report_edit:"ویرایش پاسخ‌ها", report_cover:"بازگشت به صفحهٔ اول", report_print:"🖨 چاپ / ذخیره PDF",
+    step_names:["معرفی شرکت","زیرساخت فعلی","مسیر حل — امور داخلی","مسیر حل — فروش","فرآیندهای اضافی","نگاه به آینده","محدودیت‌ها","جمع‌بندی"],
+    step_counter:"مرحله {n} از {t}",
+    back_btn:"بازگشت",
+    err_company:"لطفاً نام شرکت را وارد کنید.",
+    err_resp:"لطفاً نام و نقش پاسخگو را وارد کنید.",
+    max_custom:"حداکثر ۳ فرآیند اضافی می‌توانید اضافه کنید.",
+    remove_btn:"حذف این فرآیند",
+    custom_name_ph:"نام این فرآیند (مثال: تأمین کالا)",
+    custom_intro_lead:"سناریوی این فرآیند",
+    custom_intro_desc:"توضیح کوتاه درباره اینکه این فرآیند چیست و در شرکت شما چطور اجرا می‌شود.",
+    internal_procs:[
+      {id:'p_corr', name:'مکاتبات اداری (نامه‌ها، ارجاعات، مصوبات)', intro:'فرض کنید نامه‌ای به شرکت می‌رسد. از لحظه ورود تا رسیدن به دست مسئول نهایی، چه اتفاقی باید بیفتد؟'},
+      {id:'p_task', name:'مدیریت وظایف و تقسیم کار', intro:'فرض کنید امروز ۱۰ کار جدید به تیم شما ارجاع شده. چطور تصمیم گرفته می‌شود چه کسی چه کاری را بکند؟'},
+      {id:'p_inv', name:'انبارداری و کنترل موجودی', intro:'فرض کنید امروز ۵ کالا از انبار خارج شده و ۳ کالا وارد شده. مدیر فروش چطور باید بداند چه چیزی قابل فروش است؟'},
+      {id:'p_acc', name:'حسابداری و امور مالی', intro:'فرض کنید یک فاکتور فروش ثبت می‌شود. این فاکتور باید چه چیزهایی را به صورت خودکار تحریک کند؟'},
+      {id:'p_hr', name:'مدیریت کارکنان و مرخصی', intro:'فرض کنید یک کارمند درخواست مرخصی می‌دهد. از لحظه درخواست تا تأیید نهایی، چه باید رخ دهد؟'},
+      {id:'p_coord', name:'هماهنگی بین واحدهای سازمانی', intro:'فرض کنید یک سفارش از فروش شروع می‌شود، بعد وارد انبار می‌شود و سپس مالی. در هر انتقال چه باید رخ دهد؟'},
+      {id:'p_rpt', name:'گزارش‌های مدیریتی', intro:'فرض کنید مدیرعامل صبح دفتر می‌آید. سه چیزی که باید فوراً ببیند چیست؟'}
+    ],
+    sales_procs:[
+      {id:'s_crm', name:'پرونده یکپارچه مشتری', intro:'فرض کنید کارشناس فروش می‌خواهد با مشتری تماس بگیرد. پیش از تماس، چه چیزی باید در اختیارش باشد؟'},
+      {id:'s_lead', name:'مدیریت مشتریان بالقوه و فرصت فروش', intro:'فرض کنید یک سرنخ جدید از طریق سایت یا اینستاگرام وارد می‌شود. از لحظه ورود تا تبدیل به مشتری، چه باید رخ دهد؟'},
+      {id:'s_anal', name:'تحلیل فروش و پیش‌بینی تقاضا', intro:'فرض کنید می‌خواهید ماه آینده فروش را پیش‌بینی کنید. چه داده‌ای لازم است؟'},
+      {id:'s_camp', name:'مدیریت کمپین‌های تبلیغاتی', intro:'فرض کنید می‌خواهید یک کمپین تبلیغاتی اجرا کنید. چطور باید بفهمید مؤثر بوده؟'},
+      {id:'s_insta', name:'تولید محتوا و اینستاگرام', intro:'فرض کنید می‌خواهید برای ماه آینده تقویم محتوایی بسازید. چه کسی باید چه چیزی ببیند؟'},
+      {id:'s_seg', name:'دسته‌بندی مشتریان و خرید مجدد', intro:'فرض کنید یک مشتری سه ماه است خرید نکرده. سامانه چطور باید این را تشخیص دهد؟'}
+    ],
+    scenario_questions:[
+      {key:'start', label:'این فرآیند از کجا شروع می‌شود؟', ph:'مثال: با دریافت نامه از پیک / با ثبت سفارش'},
+      {key:'input', label:'چه ورودی‌هایی لازم است؟', ph:'مثال: نام مشتری، شماره تماس، کد کالا'},
+      {key:'actors', label:'چه کسانی در این فرآیند نقش دارند؟', ph:'مثال: کارشناس فروش، مدیر انبار، مدیر مالی'},
+      {key:'decisions', label:'در مسیر این فرآیند، چه تصمیم‌هایی گرفته می‌شود؟', ph:'مثال: آیا این مشتری واجد شرایط اعتبار است؟'},
+      {key:'stop', label:'در کجا اغلب متوقف می‌شود یا گم می‌شود؟', ph:'مثال: وقتی مدیر سفر است / وقتی فاکتور ناقص است'},
+      {key:'output', label:'خروجی نهایی این فرآیند باید چه باشد؟', ph:'مثال: نامه تأیید شده / فاکتور صادر شده'},
+      {key:'auto', label:'کدام گام‌ها را می‌توان به‌جای انسان، سامانه انجام دهد؟', ph:'مثال: یافتن مسئول / یادآوری / گزارش‌گیری'},
+      {key:'keep', label:'کدام گام‌ها حتماً باید توسط انسان بماند؟', ph:'مثال: تأیید نهایی فاکتور / تماس با مشتری کلیدی'}
+    ]
+  },
+  en: {
+    brand_name:"Rahnegar", brand_tag:"Organization Process & Infrastructure Assessment", lang_label:"Language:",
+    cover_eyebrow:"Rahnegar | Organization Process & Infrastructure Assessment",
+    cover_title:"A clear picture of today,<br>a precise map for tomorrow.",
+    cover_desc:"This scenario-based questionnaire is designed to capture a complete picture of your internal processes, sales cycle, infrastructure status, and organizational red lines before drafting the proposal. Its output is an analytical document that forms the basis for designing your smart-organization solution.",
+    meta_sections:"8 sections", meta_time:"30–40 minutes", meta_report:"Printable analytical report", meta_local:"Local storage of answers",
+    start_btn:"Start questionnaire ←",
+    cover_footer_1:"An ATLAS FBG Accelerator Production",
+    cover_footer_2:"All rights reserved to ATLAS FBG Company.",
+    step1_title:"Company Profile", step1_desc:"First, a few general questions about your company so we can tailor the analysis to your scale and industry.",
+    q1_name:"Company name", q1_industry:"Main field of activity", q1_emp:"Number of employees", q1_dept:"Number of organizational units (departments)", q1_geo:"Geographic distribution", q1_resp:"Name and role of the respondent", q1_resp_hint:"Example: Ali Rezaei — Operations Manager / Maryam Hosseini — IT Specialist", q1_contact:"Phone or email (optional)",
+    select_placeholder:"Select", ind_1:"Manufacturing", ind_2:"Trading / Import & Export", ind_3:"Services", ind_4:"Retail (online or physical)", ind_5:"Technology & Software", ind_6:"Education", ind_7:"Construction / Contracting", ind_8:"Medical / Pharmaceutical / Health", ind_9:"Other",
+    emp_1:"Fewer than 10", emp_2:"10 to 50", emp_3:"50 to 200", emp_4:"200 to 500", emp_5:"More than 500",
+    dept_1:"1 to 3 units", dept_2:"4 to 6 units", dept_3:"7 to 10 units", dept_4:"More than 10 units",
+    geo_1:"One office / one location", geo_2:"Multiple branches in one city", geo_3:"Multiple cities / provinces", geo_4:"Nationwide + remote staff",
+    step2_title:"Current Infrastructure", step2_desc:"Answers here tell us what foundation to design the solution on.",
+    step2_scenario_lead:"🧭 Scenario", step2_scenario:"Suppose tomorrow a new software wants to connect to your company network. Is there someone in the company who can determine within one hour which server, database, and users this software will access?",
+    q2_hw:"Current hardware infrastructure", hw_1:"Physical server on-premises", hw_2:"Virtual server on-premises", hw_3:"Private cloud", hw_4:"Public cloud", hw_5:"Hybrid (part on-prem, part cloud)", hw_6:"No dedicated server", hw_7:"Don't know",
+    q2_osdb:"Main OS and database", q2_osdb_hint:"Example: Windows Server + SQL Server / Linux + MySQL",
+    q2_net:"Internal network", net_1:"Intranet", net_2:"Domain / Active Directory", net_3:"Internal VPN", net_4:"Separate guest/staff Wi-Fi", net_5:"None",
+    q2_soft:"Current software used in the organization",
+    q2_master:"Which current software is the 'master data' source?", q2_master_hint:"If two systems disagree, which one do you trust?",
+    q2_integ:"Is there any data exchange method between software?", integ_1:"Yes, we have API / data services", integ_2:"Only via export files (Excel/CSV) and manual entry", integ_3:"Only manual copy between software", integ_4:"No method at all", integ_5:"Don't know",
+    q2_bak:"Backup", bak_1:"Daily automatic", bak_2:"Weekly manual", bak_3:"Irregular", bak_4:"No backup at all", bak_5:"Don't know",
+    q2_loss:"In the last 12 months, has data been lost or a server failed?", loss_1:"Yes", loss_2:"No", loss_3:"Don't know",
+    q2_it:"Do you have an internal IT team?", it_1:"Full IT team", it_2:"One IT support person", it_3:"Outsourced support", it_4:"None at all",
+    q2_pref:"If we propose new software, where do you want it to run?", pref_1:"Our own on-prem server", pref_2:"Iranian private cloud", pref_3:"Public cloud", pref_4:"SaaS", pref_5:"Doesn't matter", pref_6:"Don't know",
+    step3_title:"Problem-Solving Path — Internal Affairs", step3_desc:"For each process, describe what would happen if it ran ideally.",
+    step3_scenario_lead:"How to answer?", step3_scenario:"Answer each question as if describing a 'future scenario', not the 'current state'.",
+    step4_title:"Problem-Solving Path — Sales & Marketing", step4_desc:"Like the previous section, describe the solving path for each sales process in your own words.",
+    step5_title:"Additional Organizational Processes", step5_desc:"If you have critical processes not covered earlier, add them here (up to 3).",
+    add_proc_btn:"＋ Add new process",
+    step6_title:"Future Vision & Red Lines", step6_desc:"What must not be sacrificed in the design, and what should be the goal.",
+    step6_scenario1_lead:"🧭 Scenario 1 — 12-month vision", step6_scenario1:"Suppose one year has passed since deployment. Describe a typical working day.",
+    step6_scenario2_lead:"🧭 Scenario 2 — Red lines", step6_scenario2:"What in your current process must NOT change?",
+    step6_scenario3_lead:"🧭 Scenario 3 — Failure forecast", step6_scenario3:"Two weeks after launch, the first major failure occurred. Why?",
+    step7_title:"Constraints & Expectations", step7_desc:"In what time and budget frame do we want to execute it?",
+    q7_timeline:"Expected time to deliver the first working version", tl_1:"About 1 month", tl_2:"About 3 months", tl_3:"About 6 months", tl_4:"About 1 year", tl_5:"Flexible",
+    q7_scale:"Concurrent user scale", sc_1:"1 to 10", sc_2:"10 to 50", sc_3:"50 to 200", sc_4:"More than 200",
+    q7_app:"Need a separate mobile app?", app_1:"No, web is enough", app_2:"Yes, Android app", app_3:"Yes, Android and iOS",
+    q7_sec:"Data sensitivity level", sec_1:"Low", sec_2:"Medium", sec_3:"High", sec_4:"Very high",
+    q7_constraints:"Specific constraints",
+    q7_expect:"Biggest expectation from automation", exp_1:"Staff time savings", exp_2:"Reducing human error", exp_3:"Integrated transparency & access", exp_4:"Operational cost reduction", exp_5:"Better customer experience", exp_6:"Better management decision-making",
+    q7_top3:"If budget allows only 3 modules, which 3 do you choose?",
+    step8_title:"Summary & Final Notes", step8_desc:"Write any notes you think we should know.",
+    q8_ai:"Specific concerns about using AI", q8_extra:"Additional notes",
+    q8_meet:"In-person/online review session", meet_1:"Yes, in-person is better", meet_2:"Yes, online is enough", meet_3:"No, this questionnaire is enough",
+    nav_prev:"Previous", nav_next:"Next",
+    report_ready:"Analytical report is ready", report_edit:"Edit answers", report_cover:"Back to cover page", report_print:"🖨 Print / Save PDF",
+    step_names:["Company Profile","Current Infrastructure","Solving Path — Internal","Solving Path — Sales","Additional Processes","Future Vision","Constraints","Summary"],
+    step_counter:"Step {n} of {t}",
+    back_btn:"Back",
+    err_company:"Please enter the company name.",
+    err_resp:"Please enter the respondent's name and role.",
+    max_custom:"You can add at most 3 additional processes.",
+    remove_btn:"Remove this process",
+    custom_name_ph:"Process name (e.g. Procurement)",
+    custom_intro_lead:"Scenario for this process",
+    custom_intro_desc:"Short description of this process and how it runs in your company.",
+    internal_procs:[
+      {id:'p_corr', name:'Office correspondence (letters, referrals, resolutions)', intro:'Suppose a letter arrives at the company. From arrival to the final responsible person, what should happen?'},
+      {id:'p_task', name:'Task management & division of work', intro:'Suppose 10 new tasks are assigned to your team today. How is it decided who does what?'},
+      {id:'p_inv', name:'Warehousing & inventory control', intro:'Suppose 5 items left the warehouse and 3 entered today. How should the sales manager know what is sellable?'},
+      {id:'p_acc', name:'Accounting & finance', intro:'Suppose a sales invoice is registered. What should this invoice trigger automatically?'},
+      {id:'p_hr', name:'Staff & leave management', intro:'Suppose an employee requests leave. From request to final approval, what should happen?'},
+      {id:'p_coord', name:'Cross-department coordination', intro:'Suppose an order starts in sales, then goes to warehouse, then finance. What should happen at each transfer?'},
+      {id:'p_rpt', name:'Management reports', intro:'Suppose the CEO arrives in the morning. What 3 things should they see immediately?'}
+    ],
+    sales_procs:[
+      {id:'s_crm', name:'Unified customer file', intro:'Suppose a sales rep wants to call a customer. Before the call, what should be available?'},
+      {id:'s_lead', name:'Lead management & sales opportunities', intro:'Suppose a new lead arrives via website or Instagram. From arrival to becoming a customer, what should happen?'},
+      {id:'s_anal', name:'Sales analysis & demand forecast', intro:'Suppose you want to forecast next month sales. What data is needed?'},
+      {id:'s_camp', name:'Campaign management', intro:'Suppose you want to run an ad campaign. How would you know it was effective?'},
+      {id:'s_insta', name:'Content production & Instagram', intro:'Suppose you want to build a content calendar for next month. Who should see what to decide?'},
+      {id:'s_seg', name:'Customer segmentation & repeat purchase', intro:'Suppose a customer has not bought for 3 months. How should the system detect this?'}
+    ],
+    scenario_questions:[
+      {key:'start', label:'Where does this process start?', ph:'e.g. Letter arrives by courier / Order is registered'},
+      {key:'input', label:'What inputs are needed?', ph:'e.g. Customer name, phone, item code'},
+      {key:'actors', label:'Who are involved in this process?', ph:'e.g. Sales rep, warehouse manager, finance manager'},
+      {key:'decisions', label:'What decisions are made along the way?', ph:'e.g. Is this customer credit-eligible?'},
+      {key:'stop', label:'Where does it often stop or get lost?', ph:'e.g. When the manager is traveling / When invoice is incomplete'},
+      {key:'output', label:'What should the final output be?', ph:'e.g. Approved letter / Issued invoice'},
+      {key:'auto', label:'Which steps can the system do instead of a human?', ph:'e.g. Find owner / Reminder / Reporting'},
+      {key:'keep', label:'Which steps must remain human?', ph:'e.g. Final invoice approval / Key customer call'}
+    ]
+  },
+  ar: {
+    brand_name:"ره‌نغار", brand_tag:"تقييم العمليات والبنية التحتية للمؤسسة", lang_label:"اللغة:",
+    cover_eyebrow:"ره‌نغار | تقييم العمليات والبنية التحتية للمؤسسة",
+    cover_title:"صورة واضحة لليوم،<br>وخريطة دقيقة للغد.",
+    cover_desc:"تم تصميم هذا الاستبيان بأسلوب قائم على السيناريوهات، ليقدم صورة كاملة عن عملياتكم الداخلية، ودورة البيع، وحالة البنية التحتية، والخطوط الحمراء للمؤسسة، قبل صياغة المقترح. ومخرجاته وثيقة تحليلية تُعتمد كأساس لتصميم حل التحول الذكي.",
+    meta_sections:"8 أقسام", meta_time:"30–40 دقيقة", meta_report:"تقرير تحليلي قابل للطباعة", meta_local:"تخزين محلي للإجابات",
+    start_btn:"ابدأ الاستبيان ←",
+    cover_footer_1:"من إنتاج مسرع ATLAS FBG",
+    cover_footer_2:"جميع الحقوق محفوظة لشركة ATLAS FBG.",
+    step1_title:"تعريف الشركة", step1_desc:"أولاً، بعض الأسئلة العامة عن شركتكم لتكييف التحليل مع حجمها وقطاعها.",
+    q1_name:"اسم الشركة", q1_industry:"مجال النشاط الرئيسي", q1_emp:"عدد الموظفين", q1_dept:"عدد الوحدات التنظيمية (الأقسام)", q1_geo:"التوزيع الجغرافي للنشاط", q1_resp:"اسم ودور المستجيب", q1_resp_hint:"مثال: علي رضائي — مدير العمليات / مريم حسيني — أخصائية تقنية المعلومات", q1_contact:"هاتف أو بريد إلكتروني (اختياري)",
+    select_placeholder:"اختر", ind_1:"تصنيع", ind_2:"تجارة / استيراد وتصدير", ind_3:"خدمات", ind_4:"تجزئة (إلكترونية أو حضورية)", ind_5:"تقنية وبرمجيات", ind_6:"تعليم", ind_7:"إنشاءات / مقاولات", ind_8:"طبي / دوائي / صحي", ind_9:"أخرى",
+    emp_1:"أقل من 10", emp_2:"10 إلى 50", emp_3:"50 إلى 200", emp_4:"200 إلى 500", emp_5:"أكثر من 500",
+    dept_1:"1 إلى 3 وحدات", dept_2:"4 إلى 6 وحدات", dept_3:"7 إلى 10 وحدات", dept_4:"أكثر من 10 وحدات",
+    geo_1:"مكتب واحد / موقع واحد", geo_2:"عدة فروع في مدينة واحدة", geo_3:"عدة مدن / محافظات", geo_4:"توزيع وطني + موظفون عن بُعد",
+    step2_title:"حالة البنية التحتية الحالية", step2_desc:"إجابات هذا القسم تخبرنا على أي أساس يجب تصميم الحل.",
+    step2_scenario_lead:"🧭 سيناريو", step2_scenario:"لنفترض أن برنامجاً جديداً يريد الاتصال بشبكة شركتكم غداً. هل يوجد شخص يستطيع تحديد — خلال ساعة — أي خادم وأي قاعدة بيانات وأي مستخدمين سيصل إليهم هذا البرنامج؟",
+    q2_hw:"نوع البنية التحتية الحالية", hw_1:"خادم فيزيائي داخل الشركة", hw_2:"خادم افتراضي داخل الشركة", hw_3:"سحابة خاصة", hw_4:"سحابة عامة", hw_5:"مختلط (جزء محلي وجزء سحابي)", hw_6:"لا يوجد خادم مخصص", hw_7:"لا أعرف",
+    q2_osdb:"نظام التشغيل وقاعدة البيانات الرئيسية", q2_osdb_hint:"مثال: Windows Server + SQL Server / Linux + MySQL",
+    q2_net:"الشبكة الداخلية", net_1:"إنترانت", net_2:"نطاق / Active Directory", net_3:"VPN داخلي", net_4:"واي فاي منفصل للضيوف والموظفين", net_5:"لا شيء",
+    q2_soft:"البرمجيات المستخدمة حالياً في المؤسسة",
+    q2_master:"أي برنامج حالي يُعدّ «المصدر المرجعي للبيانات»؟", q2_master_hint:"إذا اختلف نظامان، فأيّهما تعتمدون؟",
+    q2_integ:"هل توجد طريقة لتبادل البيانات بين البرمجيات؟", integ_1:"نعم، لدينا API / خدمات تبادل بيانات", integ_2:"فقط عبر ملفات (Excel/CSV) وإدخال يدوي", integ_3:"فقط نسخ يدوي بين البرمجيات", integ_4:"لا توجد أي طريقة", integ_5:"لا أعرف",
+    q2_bak:"النسخ الاحتياطي", bak_1:"يومي وتلقائي", bak_2:"أسبوعي ويدوي", bak_3:"غير منتظم", bak_4:"لا نسخ احتياطي إطلاقاً", bak_5:"لا أعرف",
+    q2_loss:"خلال 12 شهراً، هل فُقدت بيانات أو تعطّل خادم؟", loss_1:"نعم", loss_2:"لا", loss_3:"لا أعرف",
+    q2_it:"هل لديكم فريق IT داخلي؟", it_1:"فريق IT كامل", it_2:"شخص واحد لدعم IT", it_3:"دعم خارجي", it_4:"لا يوجد إطلاقاً",
+    q2_pref:"إذا اقترحنا برنامجاً جديداً، أين تريدون تشغيله؟", pref_1:"على خادمنا الداخلي", pref_2:"على سحابة خاصة إيرانية", pref_3:"على سحابة عامة", pref_4:"SaaS", pref_5:"لا فرق", pref_6:"لا أعرف",
+    step3_title:"مسار حل المشكلة — الشؤون الداخلية", step3_desc:"لكل عملية، صف ما الذي سيحدث لو نُفذت بشكل مثالي.",
+    step3_scenario_lead:"كيف تجيب؟", step3_scenario:"أجب عن كل سؤال كأنك تصف «سيناريو مستقبلياً»، لا «الوضع الحالي».",
+    step4_title:"مسار حل المشكلة — البيع والتسويق", step4_desc:"كما في القسم السابق، صف مسار الحل لكل عملية بيع بكلماتك.",
+    step5_title:"عمليات إضافية في مؤسستكم", step5_desc:"إذا كانت لديكم عمليات حرجة لم ترد سابقاً، أضيفوها هنا (حتى 3).",
+    add_proc_btn:"＋ إضافة عملية جديدة",
+    step6_title:"النظرة المستقبلية والخطوط الحمراء", step6_desc:"ما الذي لا يجب التضحية به في التصميم، وما الذي يجب أن يكون الهدف.",
+    step6_scenario1_lead:"🧭 سيناريو 1 — رؤية 12 شهراً", step6_scenario1:"لنفترض أن سنة مضت على التشغيل. صف يوماً عادياً من العمل.",
+    step6_scenario2_lead:"🧭 سيناريو 2 — الخطوط الحمراء", step6_scenario2:"ما الذي لا يجب أن يتغير في عمليتكم الحالية؟",
+    step6_scenario3_lead:"🧭 سيناريو 3 — توقع الفشل", step6_scenario3:"بعد أسبوعين من الإطلاق، حدث أول فشل كبير. لماذا؟",
+    step7_title:"القيود والتوقعات", step7_desc:"في أي إطار زمني وميزانية نريد تنفيذه؟",
+    q7_timeline:"الوقت المتوقع لتسليم أول نسخة فعّالة", tl_1:"حوالي شهر", tl_2:"حوالي 3 أشهر", tl_3:"حوالي 6 أشهر", tl_4:"حوالي سنة", tl_5:"مرن",
+    q7_scale:"حجم المستخدمين المتزامنين", sc_1:"1 إلى 10", sc_2:"10 إلى 50", sc_3:"50 إلى 200", sc_4:"أكثر من 200",
+    q7_app:"هل تحتاجون تطبيق جوال منفصلاً؟", app_1:"لا، الويب يكفي", app_2:"نعم، تطبيق أندرويد", app_3:"نعم، أندرويد و iOS",
+    q7_sec:"مستوى حساسية البيانات", sec_1:"منخفض", sec_2:"متوسط", sec_3:"عالٍ", sec_4:"عالٍ جداً",
+    q7_constraints:"قيود خاصة",
+    q7_expect:"أكبر توقع من الأتمتة", exp_1:"توفير وقت الموظفين", exp_2:"تقليل الخطأ البشري", exp_3:"الشفافية والوصول الموحد", exp_4:"تقليل التكلفة التشغيلية", exp_5:"تحسين تجربة العميل", exp_6:"قرارات إدارية أفضل",
+    q7_top3:"إذا سمحت الميزانية بـ 3 وحدات فقط، فأي 3 تختارون؟",
+    step8_title:"الخلاصة والملاحظات النهائية", step8_desc:"اكتبوا أي ملاحظة تعتقدون أننا يجب أن نعرفها.",
+    q8_ai:"مخاوف خاصة حول استخدام الذكاء الاصطناعي", q8_extra:"ملاحظات إضافية",
+    q8_meet:"جلسة مراجعة حضورية/عبر الإنترنت", meet_1:"نعم، الحضور أفضل", meet_2:"نعم، عبر الإنترنت يكفي", meet_3:"لا، هذا الاستبيان يكفي",
+    nav_prev:"السابق", nav_next:"التالي",
+    report_ready:"التقرير التحليلي جاهز", report_edit:"تعديل الإجابات", report_cover:"العودة إلى الغلاف", report_print:"🖨 طباعة / حفظ PDF",
+    step_names:["تعريف الشركة","البنية التحتية","مسار الحل — داخلي","مسار الحل — بيع","عمليات إضافية","النظرة المستقبلية","القيود","الخلاصة"],
+    step_counter:"الخطوة {n} من {t}",
+    back_btn:"رجوع",
+    err_company:"يرجى إدخال اسم الشركة.",
+    err_resp:"يرجى إدخال اسم ودور المستجيب.",
+    max_custom:"يمكنك إضافة 3 عمليات إضافية كحد أقصى.",
+    remove_btn:"حذف هذه العملية",
+    custom_name_ph:"اسم العملية (مثال: التوريد)",
+    custom_intro_lead:"سيناريو هذه العملية",
+    custom_intro_desc:"وصف موجز لهذه العملية وكيف تجري في شركتكم.",
+    internal_procs:[
+      {id:'p_corr', name:'المراسلات الإدارية (الخطابات، الإحالات، القرارات)', intro:'لنفترض أن خطاباً وصل إلى الشركة. من لحظة الوصول إلى المسؤول النهائي، ما الذي يجب أن يحدث؟'},
+      {id:'p_task', name:'إدارة المهام وتوزيع العمل', intro:'لنفترض أن 10 مهام جديدة أُحيلت إلى فريقكم اليوم. كيف يُقرَّر من يفعل ماذا؟'},
+      {id:'p_inv', name:'المخازن ومراقبة المخزون', intro:'لنفترض أن 5 أصناف خرجت و3 دخلت اليوم. كيف يعرف مدير البيع ما هو قابل للبيع؟'},
+      {id:'p_acc', name:'المحاسبة والمالية', intro:'لنفترض تسجيل فاتورة بيع. ما الذي يجب أن تحرّكه هذه الفاتورة تلقائياً؟'},
+      {id:'p_hr', name:'إدارة الموظفين والإجازات', intro:'لنفترض أن موظفاً طلب إجازة. من الطلب إلى الموافقة النهائية، ما الذي يجب أن يحدث؟'},
+      {id:'p_coord', name:'التنسيق بين الوحدات', intro:'لنفترض أن طلبية بدأت في البيع، ثم ذهبت للمخزن، ثم للمالية. ما الذي يجب أن يحدث عند كل نقل؟'},
+      {id:'p_rpt', name:'التقارير الإدارية', intro:'لنفترض أن المدير العام جاء صباحاً. ما هي الأشياء الثلاثة التي يجب أن يراها فوراً؟'}
+    ],
+    sales_procs:[
+      {id:'s_crm', name:'ملف العميل الموحد', intro:'لنفترض أن مندوب البيع يريد الاتصال بعميل. قبل الاتصال، ما الذي يجب أن يكون متاحاً؟'},
+      {id:'s_lead', name:'إدارة العملاء المحتملين وفرص البيع', intro:'لنفترض أن عميلاً محتملاً جديداً وصل عبر الموقع أو إنستغرام. من الوصول إلى أن يصبح عميلاً، ما الذي يجب أن يحدث؟'},
+      {id:'s_anal', name:'تحليل البيع والتنبؤ بالطلب', intro:'لنفترض أنكم تريدون توقع بيع الشهر القادم. ما البيانات اللازمة؟'},
+      {id:'s_camp', name:'إدارة الحملات الإعلانية', intro:'لنفترض أنكم تريدون تنفيذ حملة. كيف تعرفون أنها كانت فعّالة؟'},
+      {id:'s_insta', name:'إنتاج المحتوى وإنستغرام', intro:'لنفترض أنكم تريدون بناء تقويم محتوى للشهر القادم. من يجب أن يرى ماذا ليقرر؟'},
+      {id:'s_seg', name:'تصنيف العملاء وإعادة الشراء', intro:'لنفترض أن عميلاً لم يشترِ منذ 3 أشهر. كيف يكتشف النظام ذلك؟'}
+    ],
+    scenario_questions:[
+      {key:'start', label:'من أين تبدأ هذه العملية؟', ph:'مثال: وصول خطاب / تسجيل طلبية'},
+      {key:'input', label:'ما المدخلات المطلوبة؟', ph:'مثال: اسم العميل، الهاتف، رمز الصنف'},
+      {key:'actors', label:'من هم الأطراف في هذه العملية؟', ph:'مثال: مندوب البيع، مدير المخزن، المدير المالي'},
+      {key:'decisions', label:'ما القرارات المتخذة على طول المسار؟', ph:'مثال: هل هذا العميل مؤهل للائتمان؟'},
+      {key:'stop', label:'أين تتوقف غالباً أو تضيع؟', ph:'مثال: عندما يكون المدير مسافراً / عندما تكون الفاتورة ناقصة'},
+      {key:'output', label:'ما المخرج النهائي المطلوب؟', ph:'مثال: خطاب موافق عليه / فاتورة صادرة'},
+      {key:'auto', label:'أي خطوات يمكن للنظام القيام بها بدلاً من الإنسان؟', ph:'مثال: إيجاد المسؤول / التذكير / التقارير'},
+      {key:'keep', label:'أي خطوات يجب أن تبقى بيد الإنسان؟', ph:'مثال: الموافقة النهائية على الفاتورة / الاتصال بعميل رئيسي'}
+    ]
+  },
+  ru: {
+    brand_name:"Рахнегар", brand_tag:"Оценка процессов и инфраструктуры организации", lang_label:"Язык:",
+    cover_eyebrow:"Рахнегар | Оценка процессов и инфраструктуры организации",
+    cover_title:"Ясная картина сегодня —<br>точная карта на завтра.",
+    cover_desc:"Этот сценарный опросник разработан, чтобы до составления предложения получить полную картину ваших внутренних процессов, цикла продаж, состояния инфраструктуры и красных линий организации. Его результат — аналитический документ, на основе которого проектируется решение для цифровой трансформации.",
+    meta_sections:"8 разделов", meta_time:"30–40 минут", meta_report:"Печатный аналитический отчёт", meta_local:"Локальное хранение ответов",
+    start_btn:"Начать опрос ←",
+    cover_footer_1:"Производство ускорителя ATLAS FBG",
+    cover_footer_2:"Все права защищены компанией ATLAS FBG.",
+    step1_title:"Профиль компании", step1_desc:"Сначала несколько общих вопросов о компании, чтобы адаптировать анализ к вашему масштабу и отрасли.",
+    q1_name:"Название компании", q1_industry:"Основная сфера деятельности", q1_emp:"Количество сотрудников", q1_dept:"Количество организационных единиц (отделов)", q1_geo:"Географическое распределение", q1_resp:"Имя и роль респондента", q1_resp_hint:"Пример: Али Резаи — менеджер по операциям / Марьям Хоссейни — IT-специалист", q1_contact:"Телефон или email (необязательно)",
+    select_placeholder:"Выберите", ind_1:"Производство", ind_2:"Торговля / импорт-экспорт", ind_3:"Услуги", ind_4:"Розница (онлайн или офлайн)", ind_5:"Технологии и ПО", ind_6:"Образование", ind_7:"Строительство / подряды", ind_8:"Медицина / фармацевтика / здоровье", ind_9:"Другое",
+    emp_1:"Менее 10", emp_2:"10–50", emp_3:"50–200", emp_4:"200–500", emp_5:"Более 500",
+    dept_1:"1–3 единицы", dept_2:"4–6 единиц", dept_3:"7–10 единиц", dept_4:"Более 10 единиц",
+    geo_1:"Один офис / одно место", geo_2:"Несколько филиалов в одном городе", geo_3:"Несколько городов / провинций", geo_4:"По всей стране + удалённые сотрудники",
+    step2_title:"Текущая инфраструктура", step2_desc:"Ответы здесь показывают, на какой основе проектировать решение.",
+    step2_scenario_lead:"🧭 Сценарий", step2_scenario:"Представьте, что завтра новое ПО хочет подключиться к сети компании. Есть ли в компании человек, способный за час определить, к какому серверу, базе данных и пользователям это ПО получит доступ?",
+    q2_hw:"Текущая аппаратная инфраструктура", hw_1:"Физический сервер внутри компании", hw_2:"Виртуальный сервер внутри компании", hw_3:"Частное облако", hw_4:"Публичное облако", hw_5:"Гибрид (часть локально, часть в облаке)", hw_6:"Нет выделенного сервера", hw_7:"Не знаю",
+    q2_osdb:"Основная ОС и база данных", q2_osdb_hint:"Пример: Windows Server + SQL Server / Linux + MySQL",
+    q2_net:"Внутренняя сеть", net_1:"Интранет", net_2:"Домен / Active Directory", net_3:"Внутренний VPN", net_4:"Отдельный Wi-Fi для гостей и сотрудников", net_5:"Ничего",
+    q2_soft:"Текущее ПО, используемое в организации",
+    q2_master:"Какое текущее ПО является «источником мастер-данных»?", q2_master_hint:"Если две системы противоречат друг другу, какой вы доверяете?",
+    q2_integ:"Есть ли способ обмена данными между программами?", integ_1:"Да, у нас есть API / сервисы обмена", integ_2:"Только через файлы (Excel/CSV) и ручной ввод", integ_3:"Только ручное копирование между программами", integ_4:"Никакого способа нет", integ_5:"Не знаю",
+    q2_bak:"Резервное копирование", bak_1:"Ежедневно и автоматически", bak_2:"Еженедельно и вручную", bak_3:"Нерегулярно", bak_4:"Совсем нет", bak_5:"Не знаю",
+    q2_loss:"За последние 12 месяцев терялись ли данные или падал сервер?", loss_1:"Да", loss_2:"Нет", loss_3:"Не знаю",
+    q2_it:"Есть ли внутренняя IT-команда?", it_1:"Полная IT-команда", it_2:"Один IT-специалист", it_3:"Внешняя поддержка", it_4:"Совсем нет",
+    q2_pref:"Если мы предложим новое ПО, где вы хотите его запускать?", pref_1:"На нашем собственном сервере", pref_2:"В иранском частном облаке", pref_3:"В публичном облаке", pref_4:"SaaS", pref_5:"Неважно", pref_6:"Не знаю",
+    step3_title:"Путь решения — внутренние процессы", step3_desc:"Для каждого процесса опишите, что было бы, если бы он выполнялся идеально.",
+    step3_scenario_lead:"Как отвечать?", step3_scenario:"Отвечайте так, как будто описываете «будущий сценарий», а не «текущее состояние».",
+    step4_title:"Путь решения — продажи и маркетинг", step4_desc:"Как в предыдущем разделе, опишите путь решения для каждого процесса продаж своими словами.",
+    step5_title:"Дополнительные процессы организации", step5_desc:"Если есть критически важные процессы, не упомянутые ранее, добавьте их сюда (до 3).",
+    add_proc_btn:"＋ Добавить процесс",
+    step6_title:"Взгляд в будущее и красные линии", step6_desc:"Чем нельзя жертвовать в дизайне и что должно быть целью.",
+    step6_scenario1_lead:"🧭 Сценарий 1 — видение на 12 месяцев", step6_scenario1:"Представьте, что прошёл год с момента внедрения. Опишите обычный рабочий день.",
+    step6_scenario2_lead:"🧭 Сценарий 2 — красные линии", step6_scenario2:"Что в текущем процессе НЕ должно измениться?",
+    step6_scenario3_lead:"🧭 Сценарий 3 — прогноз провала", step6_scenario3:"Через две недели после запуска произошёл первый крупный сбой. Почему?",
+    step7_title:"Ограничения и ожидания", step7_desc:"В каких временных и бюджетных рамках мы хотим это реализовать?",
+    q7_timeline:"Ожидаемое время доставки первой рабочей версии", tl_1:"Около 1 месяца", tl_2:"Около 3 месяцев", tl_3:"Около 6 месяцев", tl_4:"Около 1 года", tl_5:"Гибко",
+    q7_scale:"Одновременная аудитория пользователей", sc_1:"1–10", sc_2:"10–50", sc_3:"50–200", sc_4:"Более 200",
+    q7_app:"Нужно ли отдельное мобильное приложение?", app_1:"Нет, веба достаточно", app_2:"Да, Android-приложение", app_3:"Да, Android и iOS",
+    q7_sec:"Уровень чувствительности данных", sec_1:"Низкий", sec_2:"Средний", sec_3:"Высокий", sec_4:"Очень высокий",
+    q7_constraints:"Особые ограничения",
+    q7_expect:"Главное ожидание от автоматизации", exp_1:"Экономия времени сотрудников", exp_2:"Снижение человеческих ошибок", exp_3:"Прозрачность и единый доступ", exp_4:"Снижение операционных затрат", exp_5:"Улучшение клиентского опыта", exp_6:"Лучшие управленческие решения",
+    q7_top3:"Если бюджет позволяет только 3 модуля, какие 3 вы выберете?",
+    step8_title:"Резюме и финальные заметки", step8_desc:"Напишите всё, что, по вашему мнению, нам следует знать.",
+    q8_ai:"Особые опасения по поводу ИИ", q8_extra:"Дополнительные заметки",
+    q8_meet:"Личная/онлайн-встреча для обзора", meet_1:"Да, личная лучше", meet_2:"Да, онлайн достаточно", meet_3:"Нет, этого опросника достаточно",
+    nav_prev:"Назад", nav_next:"Далее",
+    report_ready:"Аналитический отчёт готов", report_edit:"Редактировать ответы", report_cover:"Назад на обложку", report_print:"🖨 Печать / Сохранить PDF",
+    step_names:["Профиль компании","Инфраструктура","Путь решения — внутренний","Путь решения — продажи","Доп. процессы","Взгляд в будущее","Ограничения","Резюме"],
+    step_counter:"Шаг {n} из {t}",
+    back_btn:"Назад",
+    err_company:"Пожалуйста, введите название компании.",
+    err_resp:"Пожалуйста, введите имя и роль респондента.",
+    max_custom:"Можно добавить не более 3 дополнительных процессов.",
+    remove_btn:"Удалить процесс",
+    custom_name_ph:"Название процесса (напр. Закупки)",
+    custom_intro_lead:"Сценарий этого процесса",
+    custom_intro_desc:"Краткое описание процесса и того, как он идёт в вашей компании.",
+    internal_procs:[
+      {id:'p_corr', name:'Деловая переписка (письма, поручения, решения)', intro:'Представьте, что в компанию пришло письмо. От момента получения до конечного ответственного — что должно произойти?'},
+      {id:'p_task', name:'Управление задачами и распределение работы', intro:'Представьте, что сегодня вашей команде назначили 10 новых задач. Как решается, кто что делает?'},
+      {id:'p_inv', name:'Склад и контроль запасов', intro:'Представьте, что сегодня со склада ушло 5 единиц и пришло 3. Как менеджер продаж узнает, что можно продавать?'},
+      {id:'p_acc', name:'Бухгалтерия и финансы', intro:'Представьте, что зарегистрирован счёт-фактура. Что он должен запустить автоматически?'},
+      {id:'p_hr', name:'Управление персоналом и отпусками', intro:'Представьте, что сотрудник подал заявление на отпуск. От заявления до финального утверждения — что должно произойти?'},
+      {id:'p_coord', name:'Координация между отделами', intro:'Представьте, что заказ начинается в продажах, затем идёт на склад, затем в финансы. Что должно происходить на каждой передаче?'},
+      {id:'p_rpt', name:'Управленческие отчёты', intro:'Представьте, что генеральный директор пришёл утром. Какие 3 вещи он должен увидеть сразу?'}
+    ],
+    sales_procs:[
+      {id:'s_crm', name:'Единая карточка клиента', intro:'Представьте, что менеджер по продажам хочет позвонить клиенту. Что должно быть под рукой перед звонком?'},
+      {id:'s_lead', name:'Управление лидами и возможностями продаж', intro:'Представьте, что новый лид пришёл с сайта или Instagram. От прихода до превращения в клиента — что должно произойти?'},
+      {id:'s_anal', name:'Анализ продаж и прогноз спроса', intro:'Представьте, что вы хотите спрогнозировать продажи на следующий месяц. Какие данные нужны?'},
+      {id:'s_camp', name:'Управление рекламными кампаниями', intro:'Представьте, что вы хотите запустить кампанию. Как понять, что она была эффективной?'},
+      {id:'s_insta', name:'Производство контента и Instagram', intro:'Представьте, что вы хотите построить контент-план на следующий месяц. Кто должен что видеть, чтобы решить?'},
+      {id:'s_seg', name:'Сегментация клиентов и повторные покупки', intro:'Представьте, что клиент не покупал 3 месяца. Как система должна это заметить?'}
+    ],
+    scenario_questions:[
+      {key:'start', label:'Где начинается этот процесс?', ph:'Напр.: письмо пришло курьером / зарегистрирован заказ'},
+      {key:'input', label:'Какие входные данные нужны?', ph:'Напр.: имя клиента, телефон, код товара'},
+      {key:'actors', label:'Кто участвует в этом процессе?', ph:'Напр.: менеджер продаж, кладовщик, финдиректор'},
+      {key:'decisions', label:'Какие решения принимаются по ходу?', ph:'Напр.: имеет ли этот клиент право на кредит?'},
+      {key:'stop', label:'Где чаще всего останавливается или теряется?', ph:'Напр.: когда менеджер в командировке / когда счёт неполный'},
+      {key:'output', label:'Каким должен быть конечный результат?', ph:'Напр.: утверждённое письмо / выставленный счёт'},
+      {key:'auto', label:'Какие шаги система может делать вместо человека?', ph:'Напр.: найти ответственного / напоминание / отчёт'},
+      {key:'keep', label:'Какие шаги обязательно должны остаться за человеком?', ph:'Напр.: финальное утверждение счёта / звонок ключевому клиенту'}
+    ]
+  },
+  zh: {
+    brand_name:"拉赫内加尔", brand_tag:"组织流程与基础设施评估", lang_label:"语言：",
+    cover_eyebrow:"拉赫内加尔 | 组织流程与基础设施评估",
+    cover_title:"清晰的今天，<br>精准的明天蓝图。",
+    cover_desc:"本问卷采用场景化设计，旨在在起草提案之前，全面了解贵组织的内部流程、销售周期、基础设施状况与红线。其输出是一份分析性文件，将作为智能化解决方案设计的基础。",
+    meta_sections:"8 个部分", meta_time:"30–40 分钟", meta_report:"可打印的分析报告", meta_local:"答案本地存储",
+    start_btn:"开始问卷 ←",
+    cover_footer_1:"由 ATLAS FBG 加速器出品",
+    cover_footer_2:"ATLAS FBG 公司保留所有权利。",
+    step1_title:"公司简介", step1_desc:"首先，几个关于贵公司的一般性问题，以便根据规模和行业调整分析。",
+    q1_name:"公司名称", q1_industry:"主要业务领域", q1_emp:"员工人数", q1_dept:"组织单位（部门）数量", q1_geo:"地理分布", q1_resp:"受访者姓名与职务", q1_resp_hint:"示例：Ali Rezaei — 运营经理 / Maryam Hosseini — IT 专员", q1_contact:"电话或邮箱（可选）",
+    select_placeholder:"请选择", ind_1:"制造业", ind_2:"贸易 / 进出口", ind_3:"服务业", ind_4:"零售（线上或线下）", ind_5:"技术与软件", ind_6:"教育", ind_7:"建筑 / 承包", ind_8:"医疗 / 制药 / 健康", ind_9:"其他",
+    emp_1:"少于 10 人", emp_2:"10 至 50 人", emp_3:"50 至 200 人", emp_4:"200 至 500 人", emp_5:"500 人以上",
+    dept_1:"1 至 3 个", dept_2:"4 至 6 个", dept_3:"7 至 10 个", dept_4:"10 个以上",
+    geo_1:"一个办公室 / 一个地点", geo_2:"同一城市多个分支", geo_3:"多个城市 / 多个省份", geo_4:"全国分布 + 远程员工",
+    step2_title:"当前基础设施", step2_desc:"本部分的回答告诉我们解决方案应基于何种基础进行设计。",
+    step2_scenario_lead:"🧭 场景", step2_scenario:"假设明天有一个新软件想要接入贵公司网络。公司里是否有人能在一小时内确定该软件将访问哪台服务器、哪个数据库和哪些用户？",
+    q2_hw:"当前硬件基础设施", hw_1:"公司内部物理服务器", hw_2:"公司内部虚拟服务器", hw_3:"私有云", hw_4:"公有云", hw_5:"混合（部分本地，部分云）", hw_6:"没有专用服务器", hw_7:"不知道",
+    q2_osdb:"主要操作系统与数据库", q2_osdb_hint:"示例：Windows Server + SQL Server / Linux + MySQL",
+    q2_net:"内部网络", net_1:"内部网", net_2:"域 / Active Directory", net_3:"内部 VPN", net_4:"访客与员工分离的 Wi-Fi", net_5:"无",
+    q2_soft:"组织当前使用的软件",
+    q2_master:"哪个现有软件是「主数据」来源？", q2_master_hint:"如果两个系统数据不一致，您信任哪一个？",
+    q2_integ:"软件之间是否有数据交换方式？", integ_1:"有，我们有 API / 数据服务", integ_2:"仅通过导出文件（Excel/CSV）和手动输入", integ_3:"仅软件之间手动复制", integ_4:"完全没有", integ_5:"不知道",
+    q2_bak:"备份", bak_1:"每日自动", bak_2:"每周手动", bak_3:"不规律", bak_4:"完全不备份", bak_5:"不知道",
+    q2_loss:"过去 12 个月内是否发生过数据丢失或服务器故障？", loss_1:"是", loss_2:"否", loss_3:"不知道",
+    q2_it:"是否有内部 IT 团队？", it_1:"完整 IT 团队", it_2:"一名 IT 支持人员", it_3:"外部支持", it_4:"完全没有",
+    q2_pref:"如果我们提出新软件，您希望在哪里运行？", pref_1:"我们自己的本地服务器", pref_2:"伊朗私有云", pref_3:"公有云", pref_4:"SaaS", pref_5:"无所谓", pref_6:"不知道",
+    step3_title:"解决问题路径 — 内部事务", step3_desc:"对每个流程，描述如果它理想运行会是什么样。",
+    step3_scenario_lead:"如何回答？", step3_scenario:"请把每个问题当作描述「未来场景」来回答，而不是「当前状态」。",
+    step4_title:"解决问题路径 — 销售与营销", step4_desc:"与上一部分相同，用您自己的话描述每个销售流程的解决路径。",
+    step5_title:"组织的额外流程", step5_desc:"如果有之前未涵盖的关键流程，请在此添加（最多 3 个）。",
+    add_proc_btn:"＋ 添加新流程",
+    step6_title:"未来愿景与红线", step6_desc:"设计中不能牺牲什么，什么应该成为目标。",
+    step6_scenario1_lead:"🧭 场景 1 — 12 个月愿景", step6_scenario1:"假设系统上线已过去一年。请描述一个普通工作日。",
+    step6_scenario2_lead:"🧭 场景 2 — 红线", step6_scenario2:"当前流程中什么绝不能改变？",
+    step6_scenario3_lead:"🧭 场景 3 — 失败预测", step6_scenario3:"上线两周后发生了第一次重大失败。为什么？",
+    step7_title:"约束与期望", step7_desc:"我们希望在什么时间与预算框架内实施？",
+    q7_timeline:"交付第一个可用版本的预期时间", tl_1:"约 1 个月", tl_2:"约 3 个月", tl_3:"约 6 个月", tl_4:"约 1 年", tl_5:"灵活",
+    q7_scale:"并发用户规模", sc_1:"1 至 10", sc_2:"10 至 50", sc_3:"50 至 200", sc_4:"200 以上",
+    q7_app:"是否需要单独的移动应用？", app_1:"否，网页足够", app_2:"是，Android 应用", app_3:"是，Android 和 iOS",
+    q7_sec:"数据敏感度等级", sec_1:"低", sec_2:"中", sec_3:"高", sec_4:"非常高",
+    q7_constraints:"特殊约束",
+    q7_expect:"对自动化的最大期望", exp_1:"节省员工时间", exp_2:"减少人为错误", exp_3:"透明与统一访问", exp_4:"降低运营成本", exp_5:"改善客户体验", exp_6:"更好的管理决策",
+    q7_top3:"如果预算只允许 3 个模块，您选择哪 3 个？",
+    step8_title:"总结与最终备注", step8_desc:"写下您认为我们应该知道的任何备注。",
+    q8_ai:"关于使用 AI 的具体担忧", q8_extra:"补充说明",
+    q8_meet:"线下/线上评审会议", meet_1:"是，线下更好", meet_2:"是，线上足够", meet_3:"否，本问卷足够",
+    nav_prev:"上一步", nav_next:"下一步",
+    report_ready:"分析报告已生成", report_edit:"编辑答案", report_cover:"返回封面", report_print:"🖨 打印 / 保存 PDF",
+    step_names:["公司简介","当前基础设施","解决路径 — 内部","解决路径 — 销售","额外流程","未来愿景","约束","总结"],
+    step_counter:"第 {n} 步，共 {t} 步",
+    back_btn:"返回",
+    err_company:"请输入公司名称。",
+    err_resp:"请输入受访者姓名和职务。",
+    max_custom:"最多可添加 3 个额外流程。",
+    remove_btn:"删除此流程",
+    custom_name_ph:"流程名称（例：采购）",
+    custom_intro_lead:"此流程的场景",
+    custom_intro_desc:"简短描述此流程及其在贵公司的运行方式。",
+    internal_procs:[
+      {id:'p_corr', name:'公文往来（信函、转办、决议）', intro:'假设一封信寄到公司。从到达直到最终负责人，应该发生什么？'},
+      {id:'p_task', name:'任务管理与工作分配', intro:'假设今天有 10 个新任务分配给您团队。如何决定谁做什么？'},
+      {id:'p_inv', name:'仓储与库存控制', intro:'假设今天有 5 件出库、3 件入库。销售经理如何知道什么可以卖？'},
+      {id:'p_acc', name:'会计与财务', intro:'假设登记了一张销售发票。这张发票应自动触发什么？'},
+      {id:'p_hr', name:'员工与请假管理', intro:'假设一名员工申请请假。从申请到最终批准，应该发生什么？'},
+      {id:'p_coord', name:'跨部门协调', intro:'假设一个订单从销售开始，然后到仓库，再到财务。每次交接应发生什么？'},
+      {id:'p_rpt', name:'管理报告', intro:'假设总经理早上来到办公室。他必须立刻看到哪 3 件事？'}
+    ],
+    sales_procs:[
+      {id:'s_crm', name:'统一客户档案', intro:'假设销售代表想给客户打电话。打电话前，他手边应该有什么？'},
+      {id:'s_lead', name:'线索管理与销售机会', intro:'假设一条新线索通过网站或 Instagram 进来。从进入到成为客户，应该发生什么？'},
+      {id:'s_anal', name:'销售分析与需求预测', intro:'假设您想预测下个月的销售。需要什么数据？'},
+      {id:'s_camp', name:'广告活动管理', intro:'假设您想开展一次广告活动。如何知道它是否有效？'},
+      {id:'s_insta', name:'内容制作与 Instagram', intro:'假设您想为下个月建立内容日历。谁应该看什么来做决定？'},
+      {id:'s_seg', name:'客户细分与复购', intro:'假设一个客户 3 个月没买。系统应如何检测？'}
+    ],
+    scenario_questions:[
+      {key:'start', label:'此流程从哪里开始？', ph:'例：信函由快递送达 / 订单已登记'},
+      {key:'input', label:'需要哪些输入？', ph:'例：客户姓名、电话、商品编码'},
+      {key:'actors', label:'此流程涉及哪些人？', ph:'例：销售代表、仓库经理、财务经理'},
+      {key:'decisions', label:'沿途要做哪些决定？', ph:'例：此客户是否符合信用条件？'},
+      {key:'stop', label:'通常在哪里停止或丢失？', ph:'例：经理出差时 / 发票不完整时'},
+      {key:'output', label:'最终输出应是什么？', ph:'例：已批准的信函 / 已开具的发票'},
+      {key:'auto', label:'哪些步骤可由系统代替人工完成？', ph:'例：找到负责人 / 提醒 / 报告'},
+      {key:'keep', label:'哪些步骤必须保留人工？', ph:'例：发票最终批准 / 关键客户电话'}
+    ]
+  }
+};
+
+let LANG = 'fa';
+let customProcs = [];
+let currentStep = 1;
+const totalSteps = 8;
+
+/* ============ i18n ============ */
+function t(key){
+  const lang = TRANSLATIONS[LANG] || TRANSLATIONS.fa;
+  return lang[key] !== undefined ? lang[key] : (TRANSLATIONS.fa[key] || key);
+}
+
+function applyLanguage(){
+  // dir + lang attribute
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = (LANG === 'fa' || LANG === 'ar') ? 'rtl' : 'ltr';
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if(typeof val === 'string') el.innerHTML = val;
+  });
+  // Update step counter and step name
+  document.getElementById('stepName').textContent = t('step_names')[currentStep - 1];
+  document.getElementById('stepCounter').textContent =
+    t('step_counter').replace('{n}', currentStep).replace('{t}', totalSteps);
+  // Rebuild dynamic content
+  rebuildAllScenarios();
+  // Re-attach language buttons
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === LANG);
+  });
+}
+
+function rebuildAllScenarios(){
+  const internal = t('internal_procs');
+  const sales = t('sales_procs');
+  buildScenarios('internalScenarios', internal);
+  buildScenarios('salesScenarios', sales);
+  rebuildCustomProcs();
+  // Reload saved values into newly built inputs
+  loadFromStorage();
+}
+
+/* ============ Language switcher ============ */
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    LANG = btn.dataset.lang;
+    applyLanguage();
+  });
+});
+
+/* ============ Scenario builder ============ */
+function buildScenarios(containerId, procs){
+  const c = document.getElementById(containerId);
+  if(!c) return;
+  c.innerHTML = '';
+  const questions = t('scenario_questions');
+  procs.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'scenario-card';
+    card.dataset.proc = p.id;
+    let bodyHtml = `<div class="scenario-intro">${p.intro}</div>`;
+    questions.forEach(q => {
+      bodyHtml += `
+        <div class="sub-q">
+          <span class="sub-lbl">${q.label}</span>
+          <textarea name="${p.id}_${q.key}" placeholder="${q.ph}"></textarea>
+        </div>
+      `;
+    });
+    card.innerHTML = `
+      <div class="scenario-head"><span class="icon">${idx+1}</span>${p.name}</div>
+      <div class="scenario-body">${bodyHtml}</div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function addCustomProcess(){
+  if(customProcs.length >= 3){
+    alert(t('max_custom'));
+    return;
+  }
+  const id = 'custom_' + Date.now();
+  customProcs.push({id, name:''});
+  rebuildCustomProcs();
+  saveToStorage();
+}
+
+function removeCustomProcess(id){
+  customProcs = customProcs.filter(p => p.id !== id);
+  rebuildCustomProcs();
+  saveToStorage();
+}
+
+function updateCustomName(id, val){
+  const p = customProcs.find(x => x.id === id);
+  if(p) p.name = val;
+  saveToStorage();
+}
+
+function escapeHtml(s){
+  return s ? s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : '';
+}
+
+function attachChangeListeners(){
+  document.querySelectorAll('.opt').forEach(o => {
+    const input = o.querySelector('input');
+    if(!input) return;
+    if(input.dataset.attached) return;
+    input.dataset.attached = '1';
+    input.addEventListener('change', () => {
+      const name = input.name;
+      const type = input.type;
+      if(type === 'radio'){
+        document.querySelectorAll(`input[name="${name}"]`).forEach(i => i.closest('.opt').classList.remove('selected'));
+      }
+      if(input.checked) o.classList.add('selected');
+      else o.classList.remove('selected');
+      saveToStorage();
+    });
+  });
+  document.querySelectorAll('input[type=text],input[type=email],input[type=date],input[type=tel],input[type=url],textarea,select').forEach(el => {
+    if(el.dataset.attached) return;
+    el.dataset.attached = '1';
+    el.addEventListener('input', saveToStorage);
+    el.addEventListener('change', saveToStorage);
+  });
+}
+
+function rebuildCustomProcs(){
+  try {
+    const raw = localStorage.getItem('atlas_questionnaire_v2');
+    if(raw){
+      const data = JSON.parse(raw);
+      if(data.__customProcs && Array.isArray(data.__customProcs) && customProcs.length === 0){
+        customProcs = data.__customProcs.map(p => ({id:p.id, name:p.name||''}));
+      }
+    }
+  } catch(e){}
+  const c = document.getElementById('customScenarios');
+  if(!c) return;
+  c.innerHTML = '';
+  const questions = t('scenario_questions');
+  customProcs.forEach((p) => {
+    const nameVal = (document.querySelector(`[name="${p.id}_name"]`)?.value) || p.name || '';
+    const card = document.createElement('div');
+    card.className = 'add-proc';
+    let bodyHtml = `
+      <div class="row">
+        <input type="text" name="${p.id}_name" placeholder="${t('custom_name_ph')}" value="${escapeHtml(nameVal)}" oninput="updateCustomName('${p.id}', this.value)">
+        <button type="button" class="btn btn-ghost" onclick="removeCustomProcess('${p.id}')">${t('remove_btn')}</button>
+      </div>
+      <div class="q-scenario" style="margin-top:8px">
+        <span class="lead">${t('custom_intro_lead')}</span>
+        ${t('custom_intro_desc')}
+        <textarea name="${p.id}_intro" placeholder="..."></textarea>
+      </div>
+    `;
+    questions.forEach(q => {
+      bodyHtml += `
+        <div class="sub-q">
+          <span class="sub-lbl">${q.label}</span>
+          <textarea name="${p.id}_${q.key}" placeholder="${q.ph}"></textarea>
+        </div>
+      `;
+    });
+    card.innerHTML = bodyHtml;
+    c.appendChild(card);
+  });
+  attachChangeListeners();
+  try {
+    const raw = localStorage.getItem('atlas_questionnaire_v2');
+    if(raw){
+      const data = JSON.parse(raw);
+      customProcs.forEach(p => {
+        questions.forEach(q => {
+          const el = document.querySelector(`[name="${p.id}_${q.key}"]`);
+          if(el && data[`${p.id}_${q.key}`] !== undefined) el.value = data[`${p.id}_${q.key}`];
+        });
+        const nameEl = document.querySelector(`[name="${p.id}_name"]`);
+        if(nameEl && data[`${p.id}_name`]) nameEl.value = data[`${p.id}_name`];
+        const introEl = document.querySelector(`[name="${p.id}_intro"]`);
+        if(introEl && data[`${p.id}_intro`]) introEl.value = data[`${p.id}_intro`];
+      });
+    }
+  } catch(e){}
+}
+
+/* ============ Wizard flow ============ */
+function startWizard(){
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('wizard').classList.add('active');
+  rebuildAllScenarios();
+  loadFromStorage();
+  updateUI();
+  attachChangeListeners();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goToCover(){
+  document.getElementById('report').classList.remove('shown');
+  document.getElementById('wizard').classList.remove('active');
+  document.getElementById('wizard').style.display = 'none';
+  document.getElementById('cover').style.display = 'block';
+  currentStep = 1;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateUI(){
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+  document.getElementById('progressFill').style.width = (currentStep/totalSteps*100) + '%';
+  document.getElementById('stepName').textContent = t('step_names')[currentStep - 1];
+  document.getElementById('stepCounter').textContent =
+    t('step_counter').replace('{n}', currentStep).replace('{t}', totalSteps);
+  document.getElementById('prevBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+  const next = document.getElementById('nextBtn');
+  if(currentStep === totalSteps){
+    next.innerHTML = t('report_ready') + ' ✓';
+    next.classList.remove('btn-primary');
+    next.classList.add('btn-gold');
+  } else {
+    next.innerHTML = t('nav_next') + ' ←';
+    next.classList.add('btn-primary');
+    next.classList.remove('btn-gold');
+  }
+  document.getElementById('errMsg').classList.remove('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function nextStep(){
+  if(!validateStep(currentStep)) return;
+  if(currentStep === totalSteps){
+    generateReport();
+    document.getElementById('wizard').classList.remove('active');
+    document.getElementById('wizard').style.display = 'none';
+    document.getElementById('report').classList.add('shown');
+    window.scrollTo({top:0, behavior:'smooth'});
+    return;
+  }
+  currentStep++;
+  updateUI();
+}
+
+function prevStep(){
+  if(currentStep > 1){
+    currentStep--;
+    updateUI();
+  }
+}
+
+function backToWizard(){
+  document.getElementById('report').classList.remove('shown');
+  document.getElementById('wizard').style.display = 'block';
+  document.getElementById('wizard').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validateStep(step){
+  const err = document.getElementById('errMsg');
+  if(step === 1){
+    const name = document.querySelector('[name=c_name]').value.trim();
+    const resp = document.querySelector('[name=c_respondent]').value.trim();
+    if(!name){ err.textContent = t('err_company'); err.classList.add('show'); return false; }
+    if(!resp){ err.textContent = t('err_resp'); err.classList.add('show'); return false; }
+  }
+  return true;
+}
+
+/* ============ Storage ============ */
+function saveToStorage(){
+  const data = {__customProcs: customProcs.map(p=>({id:p.id, name:p.name}))};
+  document.querySelectorAll('input,textarea,select').forEach(el => {
+    if(!el.name) return;
+    if(el.type === 'checkbox'){
+      if(el.checked){
+        if(!data[el.name]) data[el.name] = [];
+        data[el.name].push(el.value);
+      }
+    } else if(el.type === 'radio'){
+      if(el.checked) data[el.name] = el.value;
+    } else {
+      data[el.name] = el.value;
+    }
+  });
+  try { localStorage.setItem('atlas_questionnaire_v2', JSON.stringify(data)); } catch(e){}
+}
+
+function loadFromStorage(){
+  try {
+    const raw = localStorage.getItem('atlas_questionnaire_v2');
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    document.querySelectorAll('input,textarea,select').forEach(el => {
+      if(!el.name) return;
+      const v = data[el.name];
+      if(v === undefined) return;
+      if(el.type === 'checkbox'){
+        if(Array.isArray(v) && v.includes(el.value)) el.checked = true;
+      } else if(el.type === 'radio'){
+        if(el.value === v) el.checked = true;
+      } else {
+        el.value = v;
+      }
+    });
+    document.querySelectorAll('.opt input:checked').forEach(i => i.closest('.opt').classList.add('selected'));
+  } catch(e){}
+}
+
+/* ============ Report ============ */
+function todayFa(){
+  const d = new Date();
+  try { return new Intl.DateTimeFormat(LANG === 'fa' ? 'fa-IR' : LANG === 'ar' ? 'ar-EG' : LANG === 'ru' ? 'ru-RU' : LANG === 'zh' ? 'zh-CN' : 'en-US',{year:'numeric',month:'long',day:'numeric'}).format(d); }
+  catch(e){ return d.toLocaleDateString(); }
+}
+function nl2br(v){return v ? v.replace(/\n/g,'<br>') : '<span style="color:#999">—</span>';}
+function getChecked(name){
+  const vals = [];
+  document.querySelectorAll(`input[name="${name}"]:checked`).forEach(i => vals.push(i.value));
+  return vals.length ? vals.join(', ') : '<span style="color:#999">—</span>';
+}
+function getVal(name){
+  const el = document.querySelector(`[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+function getText(name){
+  const el = document.querySelector(`[name="${name}"]`);
+  return el ? el.value.trim() : '';
+}
+
+function scenarioReport(procs){
+  const questions = t('scenario_questions');
+  return procs.map((p, idx) => {
+    let rows = '';
+    questions.forEach(q => {
+      const v = getText(`${p.id}_${q.key}`);
+      rows += `
+        <div class="sr-row">
+          <div class="lbl">${q.label}</div>
+          <div class="val ${v?'':'empty'}">${v ? escapeHtml(v) : '—'}</div>
+        </div>`;
+    });
+    return `
+      <div class="scenario-rpt">
+        <div class="sr-head">${idx+1}. ${escapeHtml(p.name)}</div>
+        <div class="sr-body">${rows}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function generateReport(){
+  const cname = getText('c_name') || '—';
+  const cindustry = getText('c_industry') || '—';
+  const cemp = getVal('c_emp') || '—';
+  const cdept = getVal('c_dept') || '—';
+  const cgeo = getVal('c_geo') || '—';
+  const cresp = getText('c_respondent') || '—';
+  const ccontact = getText('c_contact');
+
+  const i_hw = getVal('i_hw') || '—';
+  const i_osdb = getText('i_osdb') || '—';
+  const i_net = getChecked('i_net');
+  const i_soft_list = getText('i_soft_list') || '—';
+  const i_master = getText('i_master') || '—';
+  const i_integ = getVal('i_integ') || '—';
+  const i_bak = getVal('i_bak') || '—';
+  const i_loss = getVal('i_loss') || '—';
+  const i_loss_desc = getText('i_loss_desc');
+  const i_it_team = getVal('i_it_team') || '—';
+  const i_pref = getVal('i_pref') || '—';
+
+  const internalProcs = t('internal_procs');
+  const salesProcs = t('sales_procs');
+  const allProcs = [
+    {label: t('step3_title'), procs: internalProcs},
+    {label: t('step4_title'), procs: salesProcs},
+    {label: t('step5_title'), procs: customProcs.map(p => ({
+      id: p.id,
+      name: getText(`${p.id}_name`) || p.name || '—',
+      intro: getText(`${p.id}_intro`) || '—'
+    }))}
+  ];
+
+  const html = `
+    <div class="report-cover">
+      <span class="eyebrow">${t('cover_eyebrow')}</span>
+      <h1>${escapeHtml(cname)}<br><span style="font-weight:500;font-size:18px;color:rgba(255,255,255,.85)">${t('brand_name')} — ${t('brand_tag')}</span></h1>
+      <div class="meta-row">
+        <span><b>${t('q1_industry')}:</b> ${escapeHtml(cindustry)}</span>
+        <span><b>${t('q1_emp')}:</b> ${escapeHtml(cemp)}</span>
+        <span><b>${t('q1_resp')}:</b> ${escapeHtml(cresp)}</span>
+        <span><b>${t('report_ready')}:</b> ${todayFa()}</span>
+      </div>
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;color:rgba(255,255,255,.7);line-height:1.9">
+        ${t('cover_footer_1')}<br>${t('cover_footer_2')}
+      </div>
+    </div>
+
+    <div class="rpt-section">
+      <h2><span class="badge">1</span> ${t('step1_title')}</h2>
+      <div class="snapshot-grid">
+        <div class="snap-card"><div class="k">${t('q1_name')}</div><div class="v">${escapeHtml(cname)}</div></div>
+        <div class="snap-card"><div class="k">${t('q1_industry')}</div><div class="v">${escapeHtml(cindustry)}</div></div>
+        <div class="snap-card"><div class="k">${t('q1_emp')}</div><div class="v">${escapeHtml(cemp)}</div></div>
+        <div class="snap-card"><div class="k">${t('q1_dept')}</div><div class="v">${escapeHtml(cdept)}</div></div>
+        <div class="snap-card"><div class="k">${t('q1_geo')}</div><div class="v">${escapeHtml(cgeo)}</div></div>
+        <div class="snap-card"><div class="k">${t('q1_resp')}</div><div class="v">${escapeHtml(cresp)}</div></div>
+      </div>
+      ${ccontact ? `<div class="callout note"><span class="title">${t('q1_contact')}</span>${escapeHtml(ccontact)}</div>` : ''}
+    </div>
+
+    <div class="rpt-section">
+      <h2><span class="badge">2</span> ${t('step2_title')}</h2>
+      <div class="infra-block">
+        <h4>${t('q2_hw')}</h4>
+        <div class="items">
+          <div class="item"><span class="k">${t('q2_hw')}</span><span class="v">${escapeHtml(i_hw)}</span></div>
+          <div class="item"><span class="k">${t('q2_osdb')}</span><span class="v">${escapeHtml(i_osdb)}</span></div>
+        </div>
+      </div>
+      <div class="infra-block">
+        <h4>${t('q2_net')}</h4>
+        <div class="items"><div class="item"><span class="k">${t('q2_net')}</span><span class="v">${i_net}</span></div></div>
+      </div>
+      <div class="infra-block">
+        <h4>${t('q2_soft')}</h4>
+        <div class="items">
+          <div class="item"><span class="k">${t('q2_soft')}</span><span class="v" style="white-space:pre-wrap">${escapeHtml(i_soft_list)}</span></div>
+          <div class="item"><span class="k">${t('q2_master')}</span><span class="v">${escapeHtml(i_master)}</span></div>
+          <div class="item"><span class="k">${t('q2_integ')}</span><span class="v">${escapeHtml(i_integ)}</span></div>
+        </div>
+      </div>
+      <div class="infra-block">
+        <h4>${t('q2_bak')}</h4>
+        <div class="items">
+          <div class="item"><span class="k">${t('q2_bak')}</span><span class="v">${escapeHtml(i_bak)}</span></div>
+          <div class="item"><span class="k">${t('q2_loss')}</span><span class="v">${escapeHtml(i_loss)}</span></div>
+          ${i_loss_desc ? `<div class="item"><span class="k">${t('q2_loss')}</span><span class="v">${escapeHtml(i_loss_desc)}</span></div>` : ''}
+        </div>
+      </div>
+      <div class="infra-block">
+        <h4>${t('q2_it')}</h4>
+        <div class="items">
+          <div class="item"><span class="k">${t('q2_it')}</span><span class="v">${escapeHtml(i_it_team)}</span></div>
+          <div class="item"><span class="k">${t('q2_pref')}</span><span class="v">${escapeHtml(i_pref)}</span></div>
+        </div>
+      </div>
+    </div>
+
+    ${allProcs.map(group => `
+      <div class="rpt-section">
+        <h2><span class="badge">3</span> ${group.label}</h2>
+        ${scenarioReport(group.procs)}
+      </div>
+    `).join('')}
+
+    <div class="rpt-section">
+      <h2><span class="badge">4</span> ${t('step6_title')}</h2>
+      <div class="future-grid">
+        <div class="future-card">
+          <h4>${t('step6_scenario1_lead')}</h4>
+          <div class="body">${nl2br(getText('f_vision'))}</div>
+        </div>
+        <div class="future-card">
+          <h4>${t('step6_scenario2_lead')}</h4>
+          <div class="body">${nl2br(getText('f_redline'))}</div>
+        </div>
+        <div class="future-card">
+          <h4>${t('step6_scenario3_lead')}</h4>
+          <div class="body">${nl2br(getText('f_fail'))}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rpt-section">
+      <h2><span class="badge">5</span> ${t('step7_title')}</h2>
+      <table class="rpt-table">
+        <thead><tr><th style="width:35%">${t('step7_title')}</th><th>${t('nav_next')}</th></tr></thead>
+        <tbody>
+          <tr><td class="proc">${t('q7_timeline')}</td><td>${getVal('t_timeline') || '—'}</td></tr>
+          <tr><td class="proc">${t('q7_scale')}</td><td>${getVal('t_scale') || '—'}</td></tr>
+          <tr><td class="proc">${t('q7_app')}</td><td>${getVal('t_app') || '—'}</td></tr>
+          <tr><td class="proc">${t('q7_sec')}</td><td>${getVal('t_sec') || '—'}</td></tr>
+          <tr><td class="proc">${t('q7_constraints')}</td><td>${nl2br(getText('t_constraints'))}</td></tr>
+          <tr><td class="proc">${t('q7_expect')}</td><td>${getVal('t_expect') || '—'}</td></tr>
+          <tr><td class="proc">${t('q7_top3')}</td><td>${nl2br(getText('t_top3'))}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rpt-section">
+      <h2><span class="badge">6</span> ${t('step8_title')}</h2>
+      <h3>${t('q8_ai')}</h3>
+      <div class="feedback-block"><div class="a-text">${nl2br(getText('n_ai'))}</div></div>
+      <h3>${t('q8_extra')}</h3>
+      <div class="feedback-block"><div class="a-text">${nl2br(getText('n_extra'))}</div></div>
+      <h3>${t('q8_meet')}</h3>
+      <div class="callout note"><span class="title">${t('q8_meet')}</span>${getVal('n_meet') || '—'}</div>
+    </div>
+  `;
+  document.getElementById('reportBody').innerHTML = html;
+}
+
+/* ============ Init ============ */
+applyLanguage();
+</script>
+</body>
+</html>
